@@ -226,7 +226,7 @@ function CollectionEditor({ table, fields }: { table: string; fields: FieldDef[]
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data, error } = await supabase.from(table as any).select("*").order("display_order", { ascending: true });
       if (error) throw error;
-      return (data ?? []) as Array<Record<string, unknown> & { id: string; display_order: number }>;
+      return (data ?? []) as unknown as Array<Record<string, unknown> & { id: string; display_order: number }>;
     },
   });
 
