@@ -148,12 +148,16 @@ function AdminPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight">Content Manager</h1>
         <p className="mt-2 text-sm text-muted-foreground">All changes are saved to your database and reflected on the site instantly.</p>
 
-        <Tabs defaultValue="hero" className="mt-8">
+        <Tabs defaultValue="leads" className="mt-8">
           <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-transparent p-0">
+            <TabsTrigger value="leads"><Inbox className="h-3.5 w-3.5 mr-1.5" />Leads</TabsTrigger>
             {SETTINGS.map((s) => <TabsTrigger key={s.key} value={s.key}>{s.label}</TabsTrigger>)}
             {COLLECTIONS.map((c) => <TabsTrigger key={c.key} value={c.key}>{c.label}</TabsTrigger>)}
           </TabsList>
 
+          <TabsContent value="leads" className="mt-6">
+            <LeadsManager />
+          </TabsContent>
           {SETTINGS.map((s) => (
             <TabsContent key={s.key} value={s.key} className="mt-6">
               <SettingsEditor settingKey={s.key} fields={[...s.fields]} />
