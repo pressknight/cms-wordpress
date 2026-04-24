@@ -6,10 +6,24 @@ export const Route = createFileRoute("/robots.txt")({
       GET: async ({ request }) => {
         const url = new URL(request.url);
         const origin = `${url.protocol}//${url.host}`;
-        const body = `User-agent: *
+        const body = `# Robots policy — Ai PressKnight
+User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /admin/
 Disallow: /auth
+Disallow: /auth/
+Disallow: /api/
+
+# Allow social/SEO previewers
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
 
 Sitemap: ${origin}/sitemap.xml
 `;
