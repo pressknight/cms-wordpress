@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 const links = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#portfolio" },
-  { label: "Process", href: "#process" },
-  { label: "Team", href: "#team" },
-  { label: "Contact", href: "#contact" },
-];
+  { label: "Services", href: "/#services", to: "/", hash: "services" },
+  { label: "Work", href: "/work", to: "/work" },
+  { label: "Journal", href: "/blog", to: "/blog" },
+  { label: "Process", href: "/#process", to: "/", hash: "process" },
+  { label: "Contact", href: "/#contact", to: "/", hash: "contact" },
+] as const;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +34,7 @@ export function Navbar() {
           scrolled ? "glass-strong border-border/60 shadow-elegant" : "border-transparent"
         }`}
       >
-        <a href="#" className="flex items-center gap-2.5">
+        <Link to="/" className="flex items-center gap-2.5">
           <div className="relative grid h-9 w-9 place-items-center rounded-lg bg-gradient-primary shadow-glow-sm">
             <span className="font-display text-base font-bold text-primary-foreground">♞</span>
           </div>
@@ -41,12 +42,12 @@ export function Navbar() {
             <div className="font-display text-sm font-bold tracking-tight">Ai PressKnight</div>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Web Studio</div>
           </div>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <a
-              key={l.href}
+              key={l.label}
               href={l.href}
               className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-foreground"
             >
@@ -57,7 +58,7 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <a
-            href="#contact"
+            href="/#contact"
             className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-glow-sm transition-all hover:shadow-glow"
           >
             Start a Project
@@ -83,7 +84,7 @@ export function Navbar() {
           <div className="flex flex-col gap-1">
             {links.map((l) => (
               <a
-                key={l.href}
+                key={l.label}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="rounded-lg px-4 py-3 text-sm text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
@@ -92,7 +93,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-lg bg-gradient-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
             >

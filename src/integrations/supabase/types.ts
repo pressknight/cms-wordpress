@@ -14,6 +14,170 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          display_order: number
+          id: string
+          name: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          name: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          name?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      case_studies: {
+        Row: {
+          client: string | null
+          created_at: string
+          display_order: number
+          gallery: Json
+          hero_image_url: string | null
+          id: string
+          industry: string | null
+          metrics: Json
+          og_image_url: string | null
+          outcome: string | null
+          problem: string | null
+          project_id: string | null
+          project_url: string | null
+          published: boolean
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          solution: string | null
+          summary: string | null
+          technologies: string | null
+          title: string
+          updated_at: string
+          year: string | null
+        }
+        Insert: {
+          client?: string | null
+          created_at?: string
+          display_order?: number
+          gallery?: Json
+          hero_image_url?: string | null
+          id?: string
+          industry?: string | null
+          metrics?: Json
+          og_image_url?: string | null
+          outcome?: string | null
+          problem?: string | null
+          project_id?: string | null
+          project_url?: string | null
+          published?: boolean
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          solution?: string | null
+          summary?: string | null
+          technologies?: string | null
+          title: string
+          updated_at?: string
+          year?: string | null
+        }
+        Update: {
+          client?: string | null
+          created_at?: string
+          display_order?: number
+          gallery?: Json
+          hero_image_url?: string | null
+          id?: string
+          industry?: string | null
+          metrics?: Json
+          og_image_url?: string | null
+          outcome?: string | null
+          problem?: string | null
+          project_id?: string | null
+          project_url?: string | null
+          published?: boolean
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          solution?: string | null
+          summary?: string | null
+          technologies?: string | null
+          title?: string
+          updated_at?: string
+          year?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_studies_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cta_blocks: {
+        Row: {
+          created_at: string
+          description: string | null
+          display_order: number
+          eyebrow: string | null
+          heading_1: string
+          heading_2: string | null
+          id: string
+          key: string
+          primary_href: string | null
+          primary_label: string | null
+          secondary_href: string | null
+          secondary_label: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          eyebrow?: string | null
+          heading_1?: string
+          heading_2?: string | null
+          id?: string
+          key: string
+          primary_href?: string | null
+          primary_label?: string | null
+          secondary_href?: string | null
+          secondary_label?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          eyebrow?: string | null
+          heading_1?: string
+          heading_2?: string | null
+          id?: string
+          key?: string
+          primary_href?: string | null
+          primary_label?: string | null
+          secondary_href?: string | null
+          secondary_label?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       footer_links: {
         Row: {
           category: string
@@ -86,6 +250,72 @@ export type Database = {
         }
         Relationships: []
       }
+      posts: {
+        Row: {
+          author_image_url: string | null
+          author_name: string | null
+          author_role: string | null
+          category_slug: string | null
+          content: string
+          cover_image_url: string | null
+          created_at: string
+          display_order: number
+          excerpt: string | null
+          id: string
+          og_image_url: string | null
+          published: boolean
+          published_at: string | null
+          reading_minutes: number
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author_image_url?: string | null
+          author_name?: string | null
+          author_role?: string | null
+          category_slug?: string | null
+          content?: string
+          cover_image_url?: string | null
+          created_at?: string
+          display_order?: number
+          excerpt?: string | null
+          id?: string
+          og_image_url?: string | null
+          published?: boolean
+          published_at?: string | null
+          reading_minutes?: number
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_image_url?: string | null
+          author_name?: string | null
+          author_role?: string | null
+          category_slug?: string | null
+          content?: string
+          cover_image_url?: string | null
+          created_at?: string
+          display_order?: number
+          excerpt?: string | null
+          id?: string
+          og_image_url?: string | null
+          published?: boolean
+          published_at?: string | null
+          reading_minutes?: number
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       process_steps: {
         Row: {
           created_at: string
@@ -125,6 +355,7 @@ export type Database = {
           id: string
           image_url: string | null
           project_url: string | null
+          slug: string | null
           title: string
           updated_at: string
           year: string | null
@@ -137,6 +368,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           project_url?: string | null
+          slug?: string | null
           title: string
           updated_at?: string
           year?: string | null
@@ -149,6 +381,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           project_url?: string | null
+          slug?: string | null
           title?: string
           updated_at?: string
           year?: string | null
