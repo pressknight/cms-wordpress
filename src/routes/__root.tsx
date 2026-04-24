@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { loadAnalytics } from "@/lib/analytics";
+import { SITE } from "@/lib/seo";
 
 import appCss from "../styles.css?url";
 
