@@ -1,13 +1,19 @@
 import { motion } from "framer-motion";
+import { useCollection } from "@/lib/cms";
 
-const stats = [
-  { value: "120+", label: "Projects Delivered" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "12+", label: "Industry Awards" },
-  { value: "8 yrs", label: "Of Craftsmanship" },
+interface Stat { id: string; value: string; label: string }
+
+const FALLBACK: Stat[] = [
+  { id: "1", value: "120+", label: "Projects Delivered" },
+  { id: "2", value: "98%", label: "Client Satisfaction" },
+  { id: "3", value: "12+", label: "Industry Awards" },
+  { id: "4", value: "8 yrs", label: "Of Craftsmanship" },
 ];
 
 export function Stats() {
+  const { data } = useCollection<Stat>("stats");
+  const stats = data?.length ? data : FALLBACK;
+
   return (
     <section className="relative py-20">
       <div className="container mx-auto max-w-7xl px-6">
@@ -22,7 +28,7 @@ export function Stats() {
           <div className="relative grid grid-cols-2 gap-y-10 lg:grid-cols-4">
             {stats.map((s, i) => (
               <motion.div
-                key={s.label}
+                key={s.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

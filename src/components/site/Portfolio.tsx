@@ -1,19 +1,27 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { useCollection } from "@/lib/cms";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
 import p3 from "@/assets/project-3.jpg";
 import p4 from "@/assets/project-4.jpg";
 
-const projects = [
-  { img: p1, title: "Lumen Analytics", category: "SaaS Dashboard", year: "2025" },
-  { img: p2, title: "Northwave Store", category: "E-commerce", year: "2025" },
-  { img: p3, title: "Helio Platform", category: "B2B SaaS", year: "2024" },
-  { img: p4, title: "Vault Finance", category: "Fintech App", year: "2024" },
-];
+const FALLBACK_IMAGES = [p1, p2, p3, p4];
+
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  year: string | null;
+  image_url: string | null;
+  project_url: string | null;
+}
 
 export function Portfolio() {
+  const { data } = useCollection<Project>("projects");
+  const projects = data ?? [];
+
   return (
     <section id="portfolio" className="relative py-24 sm:py-32">
       <div className="container mx-auto max-w-7xl px-6">
@@ -26,8 +34,8 @@ export function Portfolio() {
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
             <motion.a
-              key={p.title}
-              href="#"
+              key={p.id}
+              href={p.project_url || "#"}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -36,7 +44,7 @@ export function Portfolio() {
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
-                  src={p.img}
+                  src={p.image_url || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
                   alt={p.title}
                   loading="lazy"
                   width={1024}
@@ -48,7 +56,7 @@ export function Portfolio() {
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-7">
                 <div>
                   <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
-                    {p.category} · {p.year}
+                    {p.category}{p.year ? ` · ${p.year}` : ""}
                   </div>
                   <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                     {p.title}

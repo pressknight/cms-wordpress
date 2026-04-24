@@ -1,14 +1,13 @@
 import { motion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
+import { useCollection } from "@/lib/cms";
 
-const steps = [
-  { n: "01", title: "Discovery", desc: "We immerse ourselves in your business, audience, and goals to define a clear strategy." },
-  { n: "02", title: "Design", desc: "From wireframes to high-fidelity mockups, we craft an interface that feels distinctly yours." },
-  { n: "03", title: "Development", desc: "Modern stack, clean code, motion-rich interactions — built for speed and scale." },
-  { n: "04", title: "Launch", desc: "We deploy, monitor, optimize, and iterate to make sure your launch keeps performing." },
-];
+interface Step { id: string; step_number: string; title: string; description: string }
 
 export function Process() {
+  const { data } = useCollection<Step>("process_steps");
+  const steps = data ?? [];
+
   return (
     <section id="process" className="relative py-24 sm:py-32">
       <div className="container mx-auto max-w-7xl px-6">
@@ -23,7 +22,7 @@ export function Process() {
           <div className="grid gap-6 lg:grid-cols-4">
             {steps.map((s, i) => (
               <motion.div
-                key={s.n}
+                key={s.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -31,11 +30,11 @@ export function Process() {
                 className="relative"
               >
                 <div className="relative z-10 mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full border border-primary/30 bg-background font-display text-sm font-bold text-primary shadow-glow-sm">
-                  {s.n}
+                  {s.step_number}
                 </div>
                 <div className="premium-card p-7 text-center">
                   <h3 className="font-display text-xl font-semibold tracking-tight">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
                 </div>
               </motion.div>
             ))}
