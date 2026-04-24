@@ -39,20 +39,36 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#0b0b14" },
       { title: "Ai PressKnight — Premium Web Development Studio" },
       { name: "description", content: "Boutique web studio crafting premium, high-performance websites for ambitious brands." },
-      { property: "og:title", content: "Ai PressKnight — Premium Web Development Studio" },
-      { property: "og:description", content: "Award-worthy websites engineered for ambitious brands." },
+      { property: "og:site_name", content: "Ai PressKnight" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@aipressknight" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Ai PressKnight",
+          url: "https://aipressknight.com",
+          description:
+            "Boutique web studio crafting premium, high-performance websites for ambitious brands.",
+          sameAs: [],
+        }),
       },
     ],
   }),
