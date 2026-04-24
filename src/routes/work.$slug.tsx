@@ -1,10 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies, useCaseStudy, type CaseStudy } from "@/lib/cms";
 import { supabase } from "@/integrations/supabase/client";
+import { breadcrumbJsonLd, buildMeta, SITE, abs } from "@/lib/seo";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: async ({ params }) => {
@@ -18,20 +20,49 @@ export const Route = createFileRoute("/work/$slug")({
     if (!data) throw notFound();
     return { study: data as unknown as CaseStudy };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     const cs = loaderData?.study;
+    const slug = params?.slug ?? "";
     if (!cs) return { meta: [{ title: "Case Study — Ai PressKnight" }] };
     const title = cs.seo_title || `${cs.title} — Ai PressKnight`;
     const description = cs.seo_description || cs.summary || "";
     const image = cs.og_image_url || cs.hero_image_url || undefined;
+    const path = `/work/${slug}`;
+    const base = buildMeta({
+      title,
+      description,
+      path,
+      image: image ?? undefined,
+      type: "article",
+    });
     return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: cs.title,
+            headline: cs.title,
+            description,
+            url: abs(path),
+            image: image ? [abs(image)] : [SITE.defaultImage],
+            author: { "@type": "Organization", name: SITE.name },
+            publisher: { "@id": `${SITE.origin}/#organization` },
+            about: cs.client ?? undefined,
+            keywords: cs.technologies ?? undefined,
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Work", path: "/work" },
+              { name: cs.title, path },
+            ]),
+          ),
+        },
       ],
     };
   },
