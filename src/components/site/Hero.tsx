@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
-import heroImg from "@/assets/hero-knight.jpg";
+import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
   return (
@@ -95,38 +95,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="relative mx-auto w-full max-w-md lg:max-w-none"
           >
-            <div className="absolute inset-0 -z-10 animate-glow-pulse rounded-full bg-gradient-glow blur-3xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-border/60 glass-strong p-2 shadow-elegant">
-              <img
-                src={heroImg}
-                alt="Premium digital craftsmanship visualization"
-                width={1024}
-                height={1024}
-                className="animate-float w-full rounded-2xl"
-              />
-              {/* Floating stat chips */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.8 }}
-                className="glass-strong absolute -left-6 top-12 hidden rounded-2xl px-4 py-3 shadow-elegant md:block"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-primary shadow-glow-sm" />
-                  <span className="text-xs font-medium">Live Performance</span>
-                </div>
-                <div className="mt-1 font-display text-lg font-bold text-gradient-primary">99 / 100</div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1 }}
-                className="glass-strong absolute -right-4 bottom-12 hidden rounded-2xl px-4 py-3 shadow-elegant md:block"
-              >
-                <div className="text-xs text-muted-foreground">Avg. Build Time</div>
-                <div className="mt-1 font-display text-lg font-bold">4 weeks</div>
-              </motion.div>
-            </div>
+            <HeroVisual />
           </motion.div>
         </div>
       </div>
