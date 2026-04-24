@@ -80,9 +80,31 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <AnalyticsLoader />
         <Outlet />
         <Toaster />
       </AuthProvider>
     </QueryClientProvider>
   );
+}
+
+function AnalyticsLoader() {
+  const { data } = useQuery({
+    queryKey: ["site_settings", "analytics"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "analytics")
+        .maybeSingle();
+      return (data?.value ?? {}) as { ga4_id?: string; meta_pixel_id?: string };
+    },
+    staleTime: 5 * 60_000,
+  });
+  useEffect(() => {
+    if (data && (data.ga4_id || data.meta_pixel_id)) {
+      loadAnalytics(data);
+    }
+  }, [data]);
+  return null;
 }
