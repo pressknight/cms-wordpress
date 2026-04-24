@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown } from "lucide-react";
+import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown, Inbox, Mail } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
@@ -74,6 +74,7 @@ const SETTINGS = [
   { key: "hero", label: "Hero", fields: ["eyebrow","heading_1","heading_2","heading_3","subheading","primary_cta_label","primary_cta_href","secondary_cta_label","secondary_cta_href","badge_count","badge_subtitle"] },
   { key: "cta", label: "Final CTA", fields: ["eyebrow","heading_1","heading_2","description","primary_cta_label","primary_cta_href","secondary_cta_label","secondary_cta_href"] },
   { key: "footer", label: "Footer", fields: ["company_name","description","phone","email","address","newsletter_title","newsletter_description","copyright"] },
+  { key: "analytics", label: "Analytics", fields: ["ga4_id","meta_pixel_id"] },
 ] as const;
 
 function AdminPage() {
