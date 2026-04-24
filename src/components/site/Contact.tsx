@@ -164,9 +164,10 @@ export function Contact() {
 
               <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
                 {[
-                  "Reply within 24 hours",
-                  "Free strategy call & quote",
+                  "Reply within 24 hours — guaranteed",
+                  "Free 30-min strategy call & quote",
                   "NDA available on request",
+                  "No-pressure, no obligation",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary" />
