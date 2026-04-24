@@ -112,13 +112,12 @@ function BlogPostPage() {
       <article>
         <header className="relative pb-12 pt-4">
           <div className="container mx-auto max-w-4xl px-6">
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to journal
-            </Link>
+            <Breadcrumbs
+              items={[
+                { name: "Journal", path: "/blog" },
+                { name: post.title, path: `/blog/${post.slug}` },
+              ]}
+            />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
