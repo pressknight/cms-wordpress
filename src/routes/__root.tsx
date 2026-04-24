@@ -46,6 +46,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@aipressknight" },
+      { property: "og:title", content: "Ai PressKnight — Premium Web Development Studio" },
+      { name: "twitter:title", content: "Ai PressKnight — Premium Web Development Studio" },
+      { property: "og:description", content: "Boutique web studio crafting premium, high-performance websites for ambitious brands." },
+      { name: "twitter:description", content: "Boutique web studio crafting premium, high-performance websites for ambitious brands." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9aec00e9-36af-49c6-9ceb-29a3610f7b7d" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9aec00e9-36af-49c6-9ceb-29a3610f7b7d" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
