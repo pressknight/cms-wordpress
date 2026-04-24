@@ -100,13 +100,12 @@ function CaseStudyPage() {
       {/* Hero */}
       <section className="relative pb-16 pt-4">
         <div className="container mx-auto max-w-6xl px-6">
-          <Link
-            to="/work"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            All case studies
-          </Link>
+          <Breadcrumbs
+            items={[
+              { name: "Work", path: "/work" },
+              { name: cs.title, path: `/work/${cs.slug}` },
+            ]}
+          />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
