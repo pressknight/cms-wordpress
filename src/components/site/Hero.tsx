@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { HeroVisual } from "./HeroVisual";
 import { useSetting } from "@/lib/cms";
+import { track } from "@/lib/analytics";
 
 interface HeroData {
   eyebrow?: string;
@@ -86,6 +87,7 @@ export function Hero() {
             >
               <a
                 href={h.primary_cta_href}
+                onClick={() => track("cta_click", { location: "hero", label: h.primary_cta_label })}
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:shadow-[0_0_60px_oklch(0.62_0.24_258/0.6)]"
               >
                 {h.primary_cta_label}
@@ -93,6 +95,7 @@ export function Hero() {
               </a>
               <a
                 href={h.secondary_cta_href}
+                onClick={() => track("cta_click", { location: "hero", label: h.secondary_cta_label })}
                 className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/[0.02] px-7 py-3.5 text-sm font-medium text-foreground backdrop-blur transition-all hover:border-primary/40 hover:bg-white/[0.05]"
               >
                 {h.secondary_cta_label}
