@@ -6,26 +6,26 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { usePosts, useBlogCategories } from "@/lib/cms";
 import { useState } from "react";
+import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
+
+const TITLE = "Insights & Articles — Ai PressKnight";
+const DESCRIPTION =
+  "Strategy, engineering, and design notes from the Ai PressKnight studio. Real lessons from shipping premium websites.";
 
 export const Route = createFileRoute("/blog")({
   component: BlogIndex,
-  head: () => ({
-    meta: [
-      { title: "Insights & Articles — Ai PressKnight" },
-      {
-        name: "description",
-        content:
-          "Strategy, engineering, and design notes from the Ai PressKnight studio. Real lessons from shipping premium websites.",
-      },
-      { property: "og:title", content: "Insights & Articles — Ai PressKnight" },
-      {
-        property: "og:description",
-        content:
-          "Strategy, engineering, and design notes from the Ai PressKnight studio.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: () => {
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog" });
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(breadcrumbJsonLd([{ name: "Journal", path: "/blog" }])),
+        },
+      ],
+    };
+  },
 });
 
 function formatDate(iso: string | null) {
