@@ -2,10 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { usePost, usePosts, type Post } from "@/lib/cms";
 import { renderMarkdown } from "@/lib/markdown";
 import { supabase } from "@/integrations/supabase/client";
+import { articleJsonLd, breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -19,34 +21,47 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!data) throw notFound();
     return { post: data as Post };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     const p = loaderData?.post;
+    const slug = params?.slug ?? "";
     if (!p) return { meta: [{ title: "Post — Ai PressKnight" }] };
     const title = p.seo_title || `${p.title} — Ai PressKnight`;
     const description = p.seo_description || p.excerpt || "";
     const image = p.og_image_url || p.cover_image_url || undefined;
+    const path = `/blog/${slug}`;
+    const base = buildMeta({
+      title,
+      description,
+      path,
+      image: image ?? undefined,
+      type: "article",
+      publishedTime: p.published_at ?? undefined,
+      authorName: p.author_name ?? undefined,
+    });
     return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
-        ...(p.published_at ? [{ property: "article:published_time", content: p.published_at }] : []),
-      ],
+      ...base,
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: p.title,
-            description,
-            image: image ? [image] : undefined,
-            datePublished: p.published_at ?? undefined,
-            author: p.author_name ? { "@type": "Person", name: p.author_name } : undefined,
-          }),
+          children: JSON.stringify(
+            articleJsonLd({
+              title: p.title,
+              description,
+              path,
+              image: image ?? undefined,
+              publishedTime: p.published_at ?? undefined,
+              authorName: p.author_name,
+            }),
+          ),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Journal", path: "/blog" },
+              { name: p.title, path },
+            ]),
+          ),
         },
       ],
     };
