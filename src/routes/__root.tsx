@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { loadAnalytics } from "@/lib/analytics";
+import { SITE } from "@/lib/seo";
 
 import appCss from "../styles.css?url";
 
@@ -68,12 +69,41 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Ai PressKnight",
-          url: "https://aipressknight.com",
-          description:
-            "Boutique web studio crafting premium, high-performance websites for ambitious brands.",
-          sameAs: [],
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE.origin}/#organization`,
+              name: SITE.name,
+              url: SITE.origin,
+              logo: { "@type": "ImageObject", url: SITE.defaultImage },
+              description:
+                "Boutique web studio crafting premium, high-performance websites for ambitious brands.",
+              sameAs: [],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE.origin}/#website`,
+              name: SITE.name,
+              url: SITE.origin,
+              publisher: { "@id": `${SITE.origin}/#organization` },
+              inLanguage: "en",
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": `${SITE.origin}/#service`,
+              name: SITE.name,
+              url: SITE.origin,
+              image: SITE.defaultImage,
+              priceRange: "$$$",
+              areaServed: "Worldwide",
+              serviceType: [
+                "Web Development",
+                "Brand & UI Design",
+                "SEO & Analytics",
+                "Performance Optimization",
+              ],
+            },
+          ],
         }),
       },
     ],

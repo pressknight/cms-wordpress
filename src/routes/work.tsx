@@ -5,24 +5,26 @@ import { PageShell } from "@/components/site/PageShell";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies } from "@/lib/cms";
+import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
+
+const TITLE = "Selected Work — Ai PressKnight Case Studies";
+const DESCRIPTION =
+  "Detailed case studies from recent Ai PressKnight projects: the brief, the build, the outcome.";
 
 export const Route = createFileRoute("/work")({
   component: WorkIndex,
-  head: () => ({
-    meta: [
-      { title: "Selected Work — Ai PressKnight Case Studies" },
-      {
-        name: "description",
-        content:
-          "Detailed case studies from recent Ai PressKnight projects: the brief, the build, the outcome.",
-      },
-      { property: "og:title", content: "Selected Work — Ai PressKnight Case Studies" },
-      {
-        property: "og:description",
-        content: "Detailed case studies from recent Ai PressKnight projects.",
-      },
-    ],
-  }),
+  head: () => {
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work" });
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(breadcrumbJsonLd([{ name: "Work", path: "/work" }])),
+        },
+      ],
+    };
+  },
 });
 
 function WorkIndex() {

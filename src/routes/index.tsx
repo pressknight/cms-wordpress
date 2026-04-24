@@ -11,24 +11,39 @@ import { Testimonials } from "@/components/site/Testimonials";
 import { Team } from "@/components/site/Team";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { buildMeta, SITE } from "@/lib/seo";
+
+const TITLE = "Ai PressKnight — Premium Web Development Studio";
+const DESCRIPTION =
+  "Boutique web studio crafting premium, high-performance websites for ambitious brands. Strategy, design, engineering — done right.";
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { title: "Ai PressKnight — Premium Web Development Studio" },
-      {
-        name: "description",
-        content:
-          "Ai PressKnight is a boutique web development studio crafting premium, high-performance websites for ambitious brands. Strategy, design, engineering — done right.",
-      },
-      { property: "og:title", content: "Ai PressKnight — Premium Web Development Studio" },
-      {
-        property: "og:description",
-        content: "Award-worthy websites engineered for ambitious brands.",
-      },
-    ],
-  }),
+  head: () => {
+    const base = buildMeta({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/",
+      type: "website",
+    });
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: TITLE,
+            url: SITE.origin + "/",
+            description: DESCRIPTION,
+            isPartOf: { "@id": `${SITE.origin}/#website` },
+            primaryImageOfPage: { "@type": "ImageObject", url: SITE.defaultImage },
+          }),
+        },
+      ],
+    };
+  },
 });
 
 function Index() {
