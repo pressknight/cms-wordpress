@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown } from "lucide-react";
+import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown, Inbox, Mail } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
@@ -74,6 +74,7 @@ const SETTINGS = [
   { key: "hero", label: "Hero", fields: ["eyebrow","heading_1","heading_2","heading_3","subheading","primary_cta_label","primary_cta_href","secondary_cta_label","secondary_cta_href","badge_count","badge_subtitle"] },
   { key: "cta", label: "Final CTA", fields: ["eyebrow","heading_1","heading_2","description","primary_cta_label","primary_cta_href","secondary_cta_label","secondary_cta_href"] },
   { key: "footer", label: "Footer", fields: ["company_name","description","phone","email","address","newsletter_title","newsletter_description","copyright"] },
+  { key: "analytics", label: "Analytics", fields: ["ga4_id","meta_pixel_id"] },
 ] as const;
 
 function AdminPage() {
@@ -147,12 +148,16 @@ function AdminPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight">Content Manager</h1>
         <p className="mt-2 text-sm text-muted-foreground">All changes are saved to your database and reflected on the site instantly.</p>
 
-        <Tabs defaultValue="hero" className="mt-8">
+        <Tabs defaultValue="leads" className="mt-8">
           <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-transparent p-0">
+            <TabsTrigger value="leads"><Inbox className="h-3.5 w-3.5 mr-1.5" />Leads</TabsTrigger>
             {SETTINGS.map((s) => <TabsTrigger key={s.key} value={s.key}>{s.label}</TabsTrigger>)}
             {COLLECTIONS.map((c) => <TabsTrigger key={c.key} value={c.key}>{c.label}</TabsTrigger>)}
           </TabsList>
 
+          <TabsContent value="leads" className="mt-6">
+            <LeadsManager />
+          </TabsContent>
           {SETTINGS.map((s) => (
             <TabsContent key={s.key} value={s.key} className="mt-6">
               <SettingsEditor settingKey={s.key} fields={[...s.fields]} />
@@ -337,5 +342,173 @@ function ItemCard({ item, fields, idx, total, onSave, onDelete, onMove }: {
         <Button size="sm" variant="destructive" onClick={onDelete} className="ml-auto"><Trash2 className="h-3.5 w-3.5" /></Button>
       </div>
     </div>
+  );
+}
+
+type LeadStatus = "new" | "contacted" | "qualified" | "won" | "lost";
+interface Lead {
+  id: string;
+  name: string;
+  email: string;
+  business_name: string | null;
+  project_type: string | null;
+  message: string;
+  status: LeadStatus;
+  notes: string | null;
+  source: string | null;
+  created_at: string;
+}
+const STATUSES: LeadStatus[] = ["new", "contacted", "qualified", "won", "lost"];
+
+function LeadsManager() {
+  const qc = useQueryClient();
+  const [filter, setFilter] = useState<LeadStatus | "all">("all");
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const { data: leads, isLoading } = useQuery({
+    queryKey: ["admin_leads", filter],
+    queryFn: async () => {
+      let q = supabase.from("leads").select("*").order("created_at", { ascending: false });
+      if (filter !== "all") q = q.eq("status", filter);
+      const { data, error } = await q;
+      if (error) throw error;
+      return (data ?? []) as Lead[];
+    },
+  });
+
+  const updateLead = useMutation({
+    mutationFn: async ({ id, patch }: { id: string; patch: Partial<Lead> }) => {
+      const { error } = await supabase.from("leads").update(patch).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Lead updated");
+      qc.invalidateQueries({ queryKey: ["admin_leads"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const deleteLead = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("leads").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Lead deleted");
+      qc.invalidateQueries({ queryKey: ["admin_leads"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const counts = (leads ?? []).reduce<Record<string, number>>((acc, l) => {
+    acc[l.status] = (acc[l.status] ?? 0) + 1;
+    return acc;
+  }, {});
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-2">
+        {(["all", ...STATUSES] as const).map((s) => (
+          <button
+            key={s}
+            onClick={() => setFilter(s)}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-colors ${
+              filter === s
+                ? "border-primary/60 bg-primary/15 text-foreground"
+                : "border-border/60 bg-white/[0.02] text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {s}
+            {s !== "all" && counts[s] ? <span className="ml-1.5 text-muted-foreground">({counts[s]})</span> : null}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-border/60 bg-surface">
+        {isLoading ? (
+          <div className="p-8 text-center text-sm text-muted-foreground">Loading leads…</div>
+        ) : !leads || leads.length === 0 ? (
+          <div className="p-12 text-center">
+            <Inbox className="mx-auto h-8 w-8 text-muted-foreground" />
+            <p className="mt-3 text-sm text-muted-foreground">No leads yet. Submissions from the website will appear here.</p>
+          </div>
+        ) : (
+          <ul className="divide-y divide-border/60">
+            {leads.map((lead) => {
+              const open = openId === lead.id;
+              return (
+                <li key={lead.id} className="p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-display text-base font-semibold">{lead.name}</span>
+                        <a href={`mailto:${lead.email}`} className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                          <Mail className="h-3 w-3" />{lead.email}
+                        </a>
+                        <StatusBadge status={lead.status} />
+                      </div>
+                      <div className="mt-1 text-xs text-muted-foreground">
+                        {lead.business_name ? `${lead.business_name} · ` : ""}
+                        {lead.project_type ? `${lead.project_type} · ` : ""}
+                        {new Date(lead.created_at).toLocaleString()}
+                      </div>
+                      <p className={`mt-2 text-sm text-muted-foreground ${open ? "" : "line-clamp-2"}`}>{lead.message}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        value={lead.status}
+                        onChange={(e) => updateLead.mutate({ id: lead.id, patch: { status: e.target.value as LeadStatus } })}
+                        className="rounded-md border border-border/60 bg-background px-2 py-1 text-xs"
+                      >
+                        {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                      <Button size="sm" variant="outline" onClick={() => setOpenId(open ? null : lead.id)}>
+                        {open ? "Hide" : "View"}
+                      </Button>
+                      <Button size="sm" variant="destructive" onClick={() => { if (confirm("Delete lead?")) deleteLead.mutate(lead.id); }}>
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  </div>
+                  {open && (
+                    <div className="mt-4 grid gap-3 rounded-xl border border-border/60 bg-background/40 p-4 sm:grid-cols-2">
+                      <div className="sm:col-span-2">
+                        <Label className="text-xs">Internal notes</Label>
+                        <Textarea
+                          rows={3}
+                          defaultValue={lead.notes ?? ""}
+                          onBlur={(e) => {
+                            if ((e.target.value || "") !== (lead.notes || "")) {
+                              updateLead.mutate({ id: lead.id, patch: { notes: e.target.value } });
+                            }
+                          }}
+                          className="mt-1"
+                          placeholder="Add notes about this lead…"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatusBadge({ status }: { status: LeadStatus }) {
+  const styles: Record<LeadStatus, string> = {
+    new: "border-primary/40 bg-primary/15 text-foreground",
+    contacted: "border-border/60 bg-white/[0.04] text-muted-foreground",
+    qualified: "border-amber-500/40 bg-amber-500/10 text-amber-200",
+    won: "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
+    lost: "border-destructive/40 bg-destructive/10 text-destructive",
+  };
+  return (
+    <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${styles[status]}`}>
+      {status}
+    </span>
   );
 }
