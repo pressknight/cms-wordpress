@@ -152,12 +152,12 @@ function AnalyticsLoader() {
         .select("value")
         .eq("key", "analytics")
         .maybeSingle();
-      return (data?.value ?? {}) as { ga4_id?: string; meta_pixel_id?: string };
+      return (data?.value ?? {}) as { ga4_id?: string; meta_pixel_id?: string; gtm_id?: string };
     },
     staleTime: 5 * 60_000,
   });
   useEffect(() => {
-    if (data && (data.ga4_id || data.meta_pixel_id)) {
+    if (data && (data.ga4_id || data.meta_pixel_id || data.gtm_id)) {
       loadAnalytics(data);
     }
   }, [data]);
