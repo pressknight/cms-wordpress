@@ -13,12 +13,35 @@ declare global {
 interface AnalyticsConfig {
   ga4_id?: string;
   meta_pixel_id?: string;
+  gtm_id?: string;
 }
 
 export function loadAnalytics(cfg: AnalyticsConfig) {
   if (typeof window === "undefined") return;
   if (window._aiAnalyticsLoaded) return;
   window._aiAnalyticsLoaded = true;
+
+  // Google Tag Manager (load first so GA/Pixel can also flow through it if desired)
+  if (cfg.gtm_id) {
+    const id = cfg.gtm_id;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
+    document.head.appendChild(s);
+
+    // <noscript> iframe fallback
+    const noscript = document.createElement("noscript");
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.googletagmanager.com/ns.html?id=${id}`;
+    iframe.height = "0";
+    iframe.width = "0";
+    iframe.style.display = "none";
+    iframe.style.visibility = "hidden";
+    noscript.appendChild(iframe);
+    document.body.insertBefore(noscript, document.body.firstChild);
+  }
 
   // Google Analytics 4
   if (cfg.ga4_id) {
