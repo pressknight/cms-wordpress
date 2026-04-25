@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+/**
+ * robots.txt — only public marketing routes are crawlable. Admin, auth, and
+ * any /api endpoints are blocked. Tracking-style query params (utm_*, fbclid,
+ * gclid) are also disallowed to keep duplicate URLs out of the index.
+ */
 export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
@@ -14,8 +19,11 @@ Disallow: /admin/
 Disallow: /auth
 Disallow: /auth/
 Disallow: /api/
+Disallow: /*?*utm_
+Disallow: /*?*fbclid=
+Disallow: /*?*gclid=
 
-# Allow social/SEO previewers
+# Allow social/SEO previewers full access
 User-agent: Twitterbot
 Allow: /
 
@@ -25,7 +33,21 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
+User-agent: Slackbot
+Allow: /
+
+# Block known noisy / aggressive crawlers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
 Sitemap: ${origin}/sitemap.xml
+Host: ${url.host}
 `;
         return new Response(body, {
           headers: {

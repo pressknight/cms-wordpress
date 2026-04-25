@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies, useCaseStudy, type CaseStudy } from "@/lib/cms";
 import { supabase } from "@/integrations/supabase/client";
-import { breadcrumbJsonLd, buildMeta, SITE, abs } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMeta, creativeWorkJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: async ({ params }) => {
@@ -40,19 +40,16 @@ export const Route = createFileRoute("/work/$slug")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            name: cs.title,
-            headline: cs.title,
-            description,
-            url: abs(path),
-            image: image ? [abs(image)] : [SITE.defaultImage],
-            author: { "@type": "Organization", name: SITE.name },
-            publisher: { "@id": `${SITE.origin}/#organization` },
-            about: cs.client ?? undefined,
-            keywords: cs.technologies ?? undefined,
-          }),
+          children: JSON.stringify(
+            creativeWorkJsonLd({
+              title: cs.title,
+              description,
+              path,
+              image: image ?? undefined,
+              client: cs.client,
+              technologies: cs.technologies,
+            }),
+          ),
         },
         {
           type: "application/ld+json",
