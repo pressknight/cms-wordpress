@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown, Inbox, Mail } from "lucide-react";
+import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown, Inbox, Mail, Activity, CheckCircle2, XCircle, RefreshCw } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
@@ -204,12 +204,16 @@ function AdminPage() {
         <Tabs defaultValue="leads" className="mt-8">
           <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-transparent p-0">
             <TabsTrigger value="leads"><Inbox className="h-3.5 w-3.5 mr-1.5" />Leads</TabsTrigger>
+            <TabsTrigger value="diagnostics"><Activity className="h-3.5 w-3.5 mr-1.5" />Diagnostics</TabsTrigger>
             {SETTINGS.map((s) => <TabsTrigger key={s.key} value={s.key}>{s.label}</TabsTrigger>)}
             {COLLECTIONS.map((c) => <TabsTrigger key={c.key} value={c.key}>{c.label}</TabsTrigger>)}
           </TabsList>
 
           <TabsContent value="leads" className="mt-6">
             <LeadsManager />
+          </TabsContent>
+          <TabsContent value="diagnostics" className="mt-6">
+            <DiagnosticsPanel />
           </TabsContent>
           {SETTINGS.map((s) => (
             <TabsContent key={s.key} value={s.key} className="mt-6">
@@ -563,5 +567,250 @@ function StatusBadge({ status }: { status: LeadStatus }) {
     <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${styles[status]}`}>
       {status}
     </span>
+  );
+}
+
+interface DiagnosticsState {
+  configuredGtm?: string;
+  configuredGa4?: string;
+  configuredPixel?: string;
+  gtmScriptInDom: boolean;
+  gtmNoscriptInDom: boolean;
+  dataLayerExists: boolean;
+  dataLayerEvents: string[];
+  containersDetected: string[];
+  gtagDefined: boolean;
+  ga4ScriptInDom: boolean;
+  fbqDefined: boolean;
+  pixelScriptInDom: boolean;
+  checkedAt: string;
+}
+
+function DiagnosticsPanel() {
+  const { data: settings, isLoading: settingsLoading } = useQuery({
+    queryKey: ["admin_settings", "analytics"],
+    queryFn: async () => {
+      const { data } = await supabase.from("site_settings").select("value").eq("key", "analytics").maybeSingle();
+      return (data?.value ?? {}) as { ga4_id?: string; meta_pixel_id?: string; gtm_id?: string };
+    },
+  });
+
+  const [state, setState] = useState<DiagnosticsState | null>(null);
+
+  function runChecks() {
+    if (typeof window === "undefined") return;
+    const dl = (window.dataLayer ?? []) as unknown[];
+
+    // Detect GTM script tags + noscript fallback
+    const allScripts = Array.from(document.querySelectorAll("script"));
+    const gtmScripts = allScripts.filter((s) => (s.src || "").includes("googletagmanager.com/gtm.js"));
+    const ga4Scripts = allScripts.filter((s) => (s.src || "").includes("googletagmanager.com/gtag/js"));
+    const pixelScripts = allScripts.filter((s) => (s.src || "").includes("connect.facebook.net"));
+    const gtmNoscripts = Array.from(document.querySelectorAll("noscript")).some((n) =>
+      (n.innerHTML || "").includes("googletagmanager.com/ns.html"),
+    );
+
+    // Pull GTM container IDs from loaded scripts
+    const containersDetected = Array.from(
+      new Set(
+        gtmScripts
+          .map((s) => {
+            try {
+              const u = new URL(s.src);
+              return u.searchParams.get("id") ?? "";
+            } catch {
+              return "";
+            }
+          })
+          .filter(Boolean),
+      ),
+    );
+
+    // Sample dataLayer event names (best-effort)
+    const dataLayerEvents = dl
+      .map((entry) => {
+        if (entry && typeof entry === "object" && "event" in (entry as Record<string, unknown>)) {
+          const ev = (entry as Record<string, unknown>).event;
+          return typeof ev === "string" ? ev : null;
+        }
+        return null;
+      })
+      .filter((v): v is string => Boolean(v))
+      .slice(-10);
+
+    setState({
+      configuredGtm: settings?.gtm_id?.trim() || undefined,
+      configuredGa4: settings?.ga4_id?.trim() || undefined,
+      configuredPixel: settings?.meta_pixel_id?.trim() || undefined,
+      gtmScriptInDom: gtmScripts.length > 0,
+      gtmNoscriptInDom: gtmNoscripts,
+      dataLayerExists: Array.isArray(window.dataLayer),
+      dataLayerEvents,
+      containersDetected,
+      gtagDefined: typeof window.gtag === "function",
+      ga4ScriptInDom: ga4Scripts.length > 0,
+      fbqDefined: typeof window.fbq === "function",
+      pixelScriptInDom: pixelScripts.length > 0,
+      checkedAt: new Date().toLocaleTimeString(),
+    });
+  }
+
+  useEffect(() => {
+    if (!settingsLoading) {
+      // small delay so analytics scripts have a chance to inject
+      const t = setTimeout(runChecks, 600);
+      return () => clearTimeout(t);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsLoading, settings?.gtm_id, settings?.ga4_id, settings?.meta_pixel_id]);
+
+  function fireTestEvent() {
+    if (typeof window === "undefined") return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "admin_diagnostics_test", source: "admin", ts: Date.now() });
+    toast.success("Pushed test event to dataLayer");
+    setTimeout(runChecks, 200);
+  }
+
+  const gtmConfigured = Boolean(settings?.gtm_id?.trim());
+  const ga4Configured = Boolean(settings?.ga4_id?.trim());
+  const pixelConfigured = Boolean(settings?.meta_pixel_id?.trim());
+
+  return (
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-border/60 bg-surface p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-semibold tracking-tight">Tag & analytics diagnostics</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Live snapshot of GTM, GA4, and Meta Pixel runtime status on this admin page.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={runChecks}>
+              <RefreshCw className="h-3.5 w-3.5 mr-1.5" />Re-check
+            </Button>
+            <Button size="sm" onClick={fireTestEvent}>Fire test event</Button>
+          </div>
+        </div>
+        {state?.checkedAt && (
+          <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            Last check: {state.checkedAt}
+          </p>
+        )}
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <DiagCard
+          title="Google Tag Manager"
+          configured={gtmConfigured}
+          configuredId={state?.configuredGtm}
+          checks={[
+            { label: "Container ID configured", ok: gtmConfigured },
+            { label: "GTM script injected (gtm.js)", ok: !!state?.gtmScriptInDom },
+            { label: "<noscript> fallback present", ok: !!state?.gtmNoscriptInDom },
+            { label: "window.dataLayer is an array", ok: !!state?.dataLayerExists },
+            {
+              label: `Container detected${state?.containersDetected.length ? `: ${state.containersDetected.join(", ")}` : ""}`,
+              ok: !!state?.containersDetected.length && (!gtmConfigured || state.containersDetected.includes(state.configuredGtm ?? "")),
+            },
+          ]}
+        />
+        <DiagCard
+          title="Google Analytics 4"
+          configured={ga4Configured}
+          configuredId={state?.configuredGa4}
+          checks={[
+            { label: "Measurement ID configured", ok: ga4Configured },
+            { label: "gtag.js script injected", ok: !!state?.ga4ScriptInDom },
+            { label: "window.gtag() available", ok: !!state?.gtagDefined },
+          ]}
+        />
+        <DiagCard
+          title="Meta Pixel"
+          configured={pixelConfigured}
+          configuredId={state?.configuredPixel}
+          checks={[
+            { label: "Pixel ID configured", ok: pixelConfigured },
+            { label: "fbevents.js script injected", ok: !!state?.pixelScriptInDom },
+            { label: "window.fbq() available", ok: !!state?.fbqDefined },
+          ]}
+        />
+      </div>
+
+      <div className="rounded-2xl border border-border/60 bg-surface p-6">
+        <h3 className="font-display text-base font-semibold">Recent dataLayer events</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Last 10 events pushed to <code className="rounded bg-white/5 px-1 py-0.5">window.dataLayer</code>.</p>
+        {state?.dataLayerEvents.length ? (
+          <ul className="mt-4 space-y-1 font-mono text-xs">
+            {state.dataLayerEvents.map((ev, i) => (
+              <li key={`${ev}-${i}`} className="rounded border border-border/40 bg-white/[0.02] px-3 py-1.5 text-muted-foreground">
+                {ev}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-xs text-muted-foreground">No named events captured yet. Try “Fire test event”.</p>
+        )}
+      </div>
+
+      <div className="rounded-2xl border border-border/60 bg-surface/60 p-6 text-xs text-muted-foreground">
+        <p className="font-medium text-foreground">Notes</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Tags are loaded once per session. If you just saved a new ID, hard-refresh the page to re-trigger the loader.</li>
+          <li>Ad-blockers and privacy extensions can prevent GTM/GA/Pixel scripts from injecting — diagnostics will show them as missing.</li>
+          <li>Verify trigger/tag firing inside GTM Preview mode for a full audit; this panel only confirms the container loaded.</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function DiagCard({
+  title,
+  configured,
+  configuredId,
+  checks,
+}: {
+  title: string;
+  configured: boolean;
+  configuredId?: string;
+  checks: { label: string; ok: boolean }[];
+}) {
+  const allOk = configured && checks.every((c) => c.ok);
+  return (
+    <div className="rounded-2xl border border-border/60 bg-surface p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="font-display text-base font-semibold">{title}</h3>
+          <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+            {configuredId ? configuredId : "Not configured"}
+          </p>
+        </div>
+        <span
+          className={`rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${
+            !configured
+              ? "border-border/60 bg-white/[0.04] text-muted-foreground"
+              : allOk
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+              : "border-amber-500/40 bg-amber-500/10 text-amber-200"
+          }`}
+        >
+          {!configured ? "Off" : allOk ? "Healthy" : "Issue"}
+        </span>
+      </div>
+      <ul className="mt-4 space-y-2 text-sm">
+        {checks.map((c) => (
+          <li key={c.label} className="flex items-start gap-2">
+            {c.ok ? (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            ) : (
+              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+            )}
+            <span className={c.ok ? "text-foreground" : "text-muted-foreground"}>{c.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
