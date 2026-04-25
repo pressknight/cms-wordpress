@@ -34,28 +34,41 @@ export interface PageMeta {
 
 /**
  * Builds the meta tag array for a route's `head()`.
- * Always emits canonical, robots, og + twitter pairs.
+ * Always emits canonical, robots, og + twitter pairs. Falls back to the site
+ * default OG image when none is supplied so every page has a share preview.
  */
 export function buildMeta(p: PageMeta) {
   const url = abs(p.path);
   const image = p.image ? abs(p.image) : SITE.defaultImage;
+  const description = (p.description ?? "").trim();
   return {
     meta: [
       { title: p.title },
-      { name: "description", content: p.description },
-      { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" },
+      { name: "description", content: description },
+      {
+        name: "robots",
+        content:
+          "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      },
       { property: "og:title", content: p.title },
-      { property: "og:description", content: p.description },
+      { property: "og:description", content: description },
       { property: "og:type", content: p.type ?? "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      { property: "og:image:alt", content: p.title },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: p.title },
-      { name: "twitter:description", content: p.description },
+      { name: "twitter:description", content: description },
       { name: "twitter:image", content: image },
-      ...(p.publishedTime ? [{ property: "article:published_time", content: p.publishedTime }] : []),
-      ...(p.modifiedTime ? [{ property: "article:modified_time", content: p.modifiedTime }] : []),
-      ...(p.authorName ? [{ property: "article:author", content: p.authorName }] : []),
+      ...(p.publishedTime
+        ? [{ property: "article:published_time", content: p.publishedTime }]
+        : []),
+      ...(p.modifiedTime
+        ? [{ property: "article:modified_time", content: p.modifiedTime }]
+        : []),
+      ...(p.authorName
+        ? [{ property: "article:author", content: p.authorName }]
+        : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -76,6 +89,19 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   };
 }
 
+/**
+ * Strips keys whose value is `undefined` so we never emit `"foo": undefined`
+ * (invalid JSON) or `"foo": null` where Google expects the key to be omitted.
+ */
+function clean<T extends Record<string, unknown>>(obj: T): T {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === undefined || v === null) continue;
+    out[k] = v;
+  }
+  return out as T;
+}
+
 export function articleJsonLd(p: {
   title: string;
   description: string;
@@ -86,20 +112,54 @@ export function articleJsonLd(p: {
   authorName?: string | null;
 }) {
   const image = p.image ? abs(p.image) : SITE.defaultImage;
-  return {
+  return clean({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: p.title,
     description: p.description,
     image: [image],
     mainEntityOfPage: { "@type": "WebPage", "@id": abs(p.path) },
-    datePublished: p.publishedTime ?? undefined,
-    dateModified: p.modifiedTime ?? p.publishedTime ?? undefined,
-    author: p.authorName ? { "@type": "Person", name: p.authorName } : { "@type": "Organization", name: SITE.name },
+    datePublished: p.publishedTime,
+    dateModified: p.modifiedTime ?? p.publishedTime,
+    author: p.authorName
+      ? { "@type": "Person", name: p.authorName }
+      : { "@type": "Organization", name: SITE.name },
     publisher: {
       "@type": "Organization",
       name: SITE.name,
       logo: { "@type": "ImageObject", url: SITE.defaultImage },
     },
-  };
+  });
+}
+
+/**
+ * Schema.org CreativeWork for case-study pages. Strips empty fields so the
+ * emitted JSON-LD validates cleanly in Google's Rich Results test.
+ */
+export function creativeWorkJsonLd(p: {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  client?: string | null;
+  technologies?: string | null;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const image = p.image ? abs(p.image) : SITE.defaultImage;
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: p.title,
+    headline: p.title,
+    description: p.description,
+    url: abs(p.path),
+    image: [image],
+    author: { "@type": "Organization", name: SITE.name },
+    publisher: { "@id": `${SITE.origin}/#organization` },
+    about: p.client ?? undefined,
+    keywords: p.technologies ?? undefined,
+    datePublished: p.datePublished,
+    dateModified: p.dateModified ?? p.datePublished,
+  });
 }

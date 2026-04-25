@@ -41,18 +41,14 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#0b0b14" },
-      { title: "Ai PressKnight — Premium Web Development Studio" },
-      { name: "description", content: "Boutique web studio crafting premium, high-performance websites for ambitious brands." },
+      // Site-wide brand identity only — per-page title/description/og:image are
+      // emitted by each route's head() via buildMeta() and override these.
+      // Keeping og:title / og:image / twitter:image at the root would override
+      // any leaf-route share image because TanStack Router merges head() output
+      // and root values win for duplicate keys.
       { property: "og:site_name", content: "Ai PressKnight" },
-      { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@aipressknight" },
-      { property: "og:title", content: "Ai PressKnight — Premium Web Development Studio" },
-      { name: "twitter:title", content: "Ai PressKnight — Premium Web Development Studio" },
-      { property: "og:description", content: "Boutique web studio crafting premium, high-performance websites for ambitious brands." },
-      { name: "twitter:description", content: "Boutique web studio crafting premium, high-performance websites for ambitious brands." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9aec00e9-36af-49c6-9ceb-29a3610f7b7d" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9aec00e9-36af-49c6-9ceb-29a3610f7b7d" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -75,10 +71,16 @@ export const Route = createRootRouteWithContext<RouterContext>()({
               "@id": `${SITE.origin}/#organization`,
               name: SITE.name,
               url: SITE.origin,
-              logo: { "@type": "ImageObject", url: SITE.defaultImage },
+              logo: {
+                "@type": "ImageObject",
+                "@id": `${SITE.origin}/#logo`,
+                url: SITE.defaultImage,
+                contentUrl: SITE.defaultImage,
+                caption: SITE.name,
+              },
+              image: { "@id": `${SITE.origin}/#logo` },
               description:
                 "Boutique web studio crafting premium, high-performance websites for ambitious brands.",
-              sameAs: [],
             },
             {
               "@type": "WebSite",
@@ -94,6 +96,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
               name: SITE.name,
               url: SITE.origin,
               image: SITE.defaultImage,
+              provider: { "@id": `${SITE.origin}/#organization` },
               priceRange: "$$$",
               areaServed: "Worldwide",
               serviceType: [
