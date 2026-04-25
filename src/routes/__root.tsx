@@ -83,10 +83,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
     ],
     scripts: [
-      // <noscript> fallback so non-JS clients still get the stylesheet.
-      {
-        children: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">`,
-      } as never,
       {
         type: "application/ld+json",
         children: JSON.stringify({
