@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown, Inbox, Mail } from "lucide-react";
+import { LogOut, Plus, Trash2, Save, ArrowUp, ArrowDown, Inbox, Mail, Activity, CheckCircle2, XCircle, RefreshCw } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   component: AdminPage,
