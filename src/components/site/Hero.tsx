@@ -57,10 +57,7 @@ export function Hero() {
               <span className="shimmer-text">{h.eyebrow}</span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            <h1
               className="font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
               <span className="text-gradient">{h.heading_1}</span>
@@ -68,7 +65,7 @@ export function Hero() {
               <span className="text-gradient">{h.heading_2}</span>
               <br />
               <span className="text-gradient-primary">{h.heading_3}</span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
