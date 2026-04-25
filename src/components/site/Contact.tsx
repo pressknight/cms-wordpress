@@ -90,28 +90,28 @@ export function Contact() {
         return;
       }
 
-      const { error } = await supabase.from("leads").insert({
-        name: parsed.data.name,
-        email: parsed.data.email,
-        business_name: parsed.data.business_name || null,
-        project_type: parsed.data.project_type || null,
-        message: parsed.data.message,
-        source: "website",
-      });
+      const { data: insertedLead, error } = await supabase
+        .from("leads")
+        .insert({
+          name: parsed.data.name,
+          email: parsed.data.email,
+          business_name: parsed.data.business_name || null,
+          project_type: parsed.data.project_type || null,
+          message: parsed.data.message,
+          source: "website",
+        })
+        .select("id")
+        .single();
       if (error) throw error;
 
-      // Fire notification email (best-effort; do not block UX on failure)
-      void supabase.functions
-        .invoke("notify-lead", {
-          body: {
-            name: parsed.data.name,
-            email: parsed.data.email,
-            business_name: parsed.data.business_name,
-            project_type: parsed.data.project_type,
-            message: parsed.data.message,
-          },
-        })
-        .catch(() => {});
+      // Fire notification email (best-effort; do not block UX on failure).
+      // Only the lead id is sent — the function looks up the row server-side
+      // so it cannot be abused as an open relay to arbitrary email addresses.
+      if (insertedLead?.id) {
+        void supabase.functions
+          .invoke("notify-lead", { body: { lead_id: insertedLead.id } })
+          .catch(() => {});
+      }
 
       localStorage.setItem("lead_last_ts", String(Date.now()));
       track("lead_submitted", { project_type: parsed.data.project_type });
