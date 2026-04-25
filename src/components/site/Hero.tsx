@@ -65,7 +65,7 @@ export function Hero() {
               <span className="text-gradient">{h.heading_2}</span>
               <br />
               <span className="text-gradient-primary">{h.heading_3}</span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
