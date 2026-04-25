@@ -12,12 +12,25 @@ function escapeHtml(input: string): string {
     .replace(/'/g, "&#39;");
 }
 
+// Allow only safe URL schemes in markdown links. Blocks javascript:, data:, vbscript:, etc.
+function safeHref(url: string): string {
+  const trimmed = url.trim();
+  // Allow relative URLs (starting with /, #, ?) and explicit safe schemes
+  if (/^(\/|#|\?)/.test(trimmed)) return trimmed;
+  return /^(https?|mailto|tel):/i.test(trimmed) ? trimmed : "#";
+}
+
 function inline(text: string): string {
   return escapeHtml(text)
     .replace(/`([^`]+)`/g, '<code class="rounded bg-white/[0.06] px-1.5 py-0.5 text-[0.9em] text-primary">$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[\s(])\*([^*\n]+)\*/g, "$1<em>$2</em>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary underline-offset-4 hover:underline">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, url: string) => {
+      // label is already HTML-escaped by escapeHtml() above, since this regex runs on
+      // the post-escape string. The href value still needs scheme filtering + attribute escaping.
+      const href = safeHref(url).replace(/"/g, "&quot;");
+      return `<a href="${href}" class="text-primary underline-offset-4 hover:underline">${label}</a>`;
+    });
 }
 
 export function renderMarkdown(src: string): string {
