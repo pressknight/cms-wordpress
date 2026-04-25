@@ -1,17 +1,41 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { LogoMarquee } from "@/components/site/LogoMarquee";
-import { Stats } from "@/components/site/Stats";
-import { Services } from "@/components/site/Services";
-import { Portfolio } from "@/components/site/Portfolio";
-import { WhyUs } from "@/components/site/WhyUs";
-import { Process } from "@/components/site/Process";
-import { Testimonials } from "@/components/site/Testimonials";
-import { Team } from "@/components/site/Team";
-import { Contact } from "@/components/site/Contact";
-import { Footer } from "@/components/site/Footer";
 import { buildMeta, SITE } from "@/lib/seo";
+
+// Lazy-load below-the-fold sections to keep them out of the main bundle.
+// This reduces unused JS on initial page load while preserving UX.
+const LogoMarquee = lazy(() =>
+  import("@/components/site/LogoMarquee").then((m) => ({ default: m.LogoMarquee })),
+);
+const Stats = lazy(() =>
+  import("@/components/site/Stats").then((m) => ({ default: m.Stats })),
+);
+const Services = lazy(() =>
+  import("@/components/site/Services").then((m) => ({ default: m.Services })),
+);
+const Portfolio = lazy(() =>
+  import("@/components/site/Portfolio").then((m) => ({ default: m.Portfolio })),
+);
+const WhyUs = lazy(() =>
+  import("@/components/site/WhyUs").then((m) => ({ default: m.WhyUs })),
+);
+const Process = lazy(() =>
+  import("@/components/site/Process").then((m) => ({ default: m.Process })),
+);
+const Testimonials = lazy(() =>
+  import("@/components/site/Testimonials").then((m) => ({ default: m.Testimonials })),
+);
+const Team = lazy(() =>
+  import("@/components/site/Team").then((m) => ({ default: m.Team })),
+);
+const Contact = lazy(() =>
+  import("@/components/site/Contact").then((m) => ({ default: m.Contact })),
+);
+const Footer = lazy(() =>
+  import("@/components/site/Footer").then((m) => ({ default: m.Footer })),
+);
 
 const TITLE = "Ai PressKnight — Premium Web Development Studio";
 const DESCRIPTION =
@@ -52,17 +76,21 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <LogoMarquee />
-        <Stats />
-        <Services />
-        <Portfolio />
-        <WhyUs />
-        <Process />
-        <Testimonials />
-        <Team />
-        <Contact />
+        <Suspense fallback={null}>
+          <LogoMarquee />
+          <Stats />
+          <Services />
+          <Portfolio />
+          <WhyUs />
+          <Process />
+          <Testimonials />
+          <Team />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }
