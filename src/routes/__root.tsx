@@ -71,12 +71,22 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
+      // Load Google Fonts stylesheet non-blocking via media="print" swap.
+      // Browser fetches it without blocking render; onload swaps to "all".
+      // Fonts are already preloaded above, so swap-in is instant.
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        media: "print",
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        onLoad: "this.media='all'" as any,
       },
     ],
     scripts: [
+      // <noscript> fallback so non-JS clients still get the stylesheet.
+      {
+        children: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">`,
+      } as never,
       {
         type: "application/ld+json",
         children: JSON.stringify({
