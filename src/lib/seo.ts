@@ -34,28 +34,41 @@ export interface PageMeta {
 
 /**
  * Builds the meta tag array for a route's `head()`.
- * Always emits canonical, robots, og + twitter pairs.
+ * Always emits canonical, robots, og + twitter pairs. Falls back to the site
+ * default OG image when none is supplied so every page has a share preview.
  */
 export function buildMeta(p: PageMeta) {
   const url = abs(p.path);
   const image = p.image ? abs(p.image) : SITE.defaultImage;
+  const description = (p.description ?? "").trim();
   return {
     meta: [
       { title: p.title },
-      { name: "description", content: p.description },
-      { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" },
+      { name: "description", content: description },
+      {
+        name: "robots",
+        content:
+          "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      },
       { property: "og:title", content: p.title },
-      { property: "og:description", content: p.description },
+      { property: "og:description", content: description },
       { property: "og:type", content: p.type ?? "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      { property: "og:image:alt", content: p.title },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: p.title },
-      { name: "twitter:description", content: p.description },
+      { name: "twitter:description", content: description },
       { name: "twitter:image", content: image },
-      ...(p.publishedTime ? [{ property: "article:published_time", content: p.publishedTime }] : []),
-      ...(p.modifiedTime ? [{ property: "article:modified_time", content: p.modifiedTime }] : []),
-      ...(p.authorName ? [{ property: "article:author", content: p.authorName }] : []),
+      ...(p.publishedTime
+        ? [{ property: "article:published_time", content: p.publishedTime }]
+        : []),
+      ...(p.modifiedTime
+        ? [{ property: "article:modified_time", content: p.modifiedTime }]
+        : []),
+      ...(p.authorName
+        ? [{ property: "article:author", content: p.authorName }]
+        : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };
