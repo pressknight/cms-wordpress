@@ -56,6 +56,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://jpwmxbwdiyclaunbvwii.supabase.co", crossOrigin: "anonymous" },
+      // Preconnect to the CDN that serves the variable font referenced by the bundled CSS.
+      // Without this, the browser only opens the connection after parsing the CSS, adding
+      // ~300ms to the critical path before FCP can complete.
+      { rel: "preconnect", href: "https://cdn.gpteng.co", crossOrigin: "anonymous" },
       // Preload critical font files to break the HTML → CSS → font request chain
       {
         rel: "preload",
