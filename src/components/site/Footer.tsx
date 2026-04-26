@@ -1,6 +1,18 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  Mail, MapPin, Phone,
+  Facebook, Instagram, Linkedin, Twitter, Youtube, Github,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 import { useSetting, useCollection } from "@/lib/cms";
-import { getIcon } from "@/lib/icon-map";
+
+const SOCIAL_ICONS: Record<string, LucideIcon> = {
+  Facebook, Instagram, Linkedin, Twitter, Youtube, Github,
+};
+
+function getSocialIcon(name: string | null | undefined): LucideIcon {
+  return SOCIAL_ICONS[name ?? ""] ?? Sparkles;
+}
 
 interface FooterData {
   company_name?: string;
