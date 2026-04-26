@@ -119,7 +119,7 @@ export function Footer() {
               <h5 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">Follow Us</h5>
               <div className="mt-4 flex gap-3">
                 {(socials ?? []).map((s) => {
-                  const Icon = getIcon(s.icon);
+                  const Icon = getSocialIcon(s.icon);
                   return (
                     <a
                       key={s.id}
