@@ -50,16 +50,29 @@ export function buildMeta(p: PageMeta) {
         content:
           "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
       },
+      // Reinforce site_name + locale on every page so social platforms always
+      // attribute the share to the same brand regardless of which environment
+      // (preview / production / custom domain) renders the page. The root route
+      // also sets og:site_name; TanStack dedupes by property so the latest wins.
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:locale", content: "en_US" },
       { property: "og:title", content: p.title },
       { property: "og:description", content: description },
       { property: "og:type", content: p.type ?? "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      { property: "og:image:secure_url", content: image },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1344" },
+      { property: "og:image:height", content: "768" },
       { property: "og:image:alt", content: p.title },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: SITE.twitter },
+      { name: "twitter:creator", content: SITE.twitter },
       { name: "twitter:title", content: p.title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: p.title },
       ...(p.publishedTime
         ? [{ property: "article:published_time", content: p.publishedTime }]
         : []),
@@ -70,7 +83,12 @@ export function buildMeta(p: PageMeta) {
         ? [{ property: "article:author", content: p.authorName }]
         : []),
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [
+      { rel: "canonical", href: url },
+      // Surface the sitemap on every page so crawlers can discover it from
+      // any entry URL, not just /robots.txt.
+      { rel: "sitemap", type: "application/xml", href: `${SITE.origin}/sitemap.xml` },
+    ],
   };
 }
 
