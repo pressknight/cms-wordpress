@@ -15,9 +15,21 @@ const DESCRIPTION =
 export const Route = createFileRoute("/blog")({
   component: BlogIndex,
   head: () => {
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog" });
+    // noCanonical: this route acts as a layout parent for /blog/$slug.
+    // TanStack Router merges head() output from all matched routes and does
+    // NOT dedupe <link> tags — emitting a canonical here would render two
+    // <link rel="canonical"> tags on every detail page (Google picks the
+    // first one, which de-canonicalizes detail posts back to the listing).
+    // The leaf detail route is the only one that should set canonical.
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog", noCanonical: true });
     return {
       ...base,
+      links: [
+        // Re-emit canonical for the listing page itself when no detail child
+        // is matched. Children override this via their own buildMeta() call.
+        { rel: "canonical", href: "https://cms-wordpress.lovable.app/blog" },
+        ...(base.links ?? []),
+      ],
       scripts: [
         {
           type: "application/ld+json",
