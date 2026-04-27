@@ -14,7 +14,14 @@ const DESCRIPTION =
 export const Route = createFileRoute("/work")({
   component: WorkIndex,
   head: () => {
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work" });
+    // noCanonical: this route is a layout parent for /work/$slug. TanStack
+    // Router merges head() from all matched routes and does NOT dedupe
+    // <link> tags, so emitting a canonical here would produce two
+    // <link rel="canonical"> tags on every case-study page and Google
+    // would pick the first (the listing URL), de-canonicalizing every
+    // detail page. Listing pages without an explicit canonical are
+    // treated as self-canonical by Google, which is the desired behavior.
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work", noCanonical: true });
     return {
       ...base,
       scripts: [
