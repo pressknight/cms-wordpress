@@ -15,7 +15,14 @@ const DESCRIPTION =
 export const Route = createFileRoute("/blog")({
   component: BlogIndex,
   head: () => {
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog" });
+    // noCanonical: this route acts as a layout parent for /blog/$slug.
+    // TanStack Router merges head() from all matched routes and does NOT
+    // dedupe <link> tags — emitting a canonical here would render two
+    // <link rel="canonical"> tags on every detail page (Google picks the
+    // first, which de-canonicalizes detail posts back to the listing).
+    // For the listing page itself, omitting canonical is fine: Google
+    // treats the absence of a canonical as self-canonical.
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog", noCanonical: true });
     return {
       ...base,
       scripts: [

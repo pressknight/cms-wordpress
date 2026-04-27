@@ -30,6 +30,15 @@ export interface PageMeta {
   publishedTime?: string;
   modifiedTime?: string;
   authorName?: string;
+  /**
+   * When true, omit the <link rel="canonical"> tag. Use this on parent
+   * layout routes (e.g. `/blog`, `/work`) whose `head()` is merged into
+   * detail children — emitting a canonical there causes duplicate
+   * <link rel="canonical"> tags in the rendered HTML and Google picks
+   * the first one, which de-canonicalizes every detail page back to the
+   * listing. The leaf detail route is the only one that should set it.
+   */
+  noCanonical?: boolean;
 }
 
 /**
@@ -84,7 +93,7 @@ export function buildMeta(p: PageMeta) {
         : []),
     ],
     links: [
-      { rel: "canonical", href: url },
+      ...(p.noCanonical ? [] : [{ rel: "canonical", href: url }]),
       // Surface the sitemap on every page so crawlers can discover it from
       // any entry URL, not just /robots.txt.
       { rel: "sitemap", type: "application/xml", href: `${SITE.origin}/sitemap.xml` },
