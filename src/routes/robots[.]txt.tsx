@@ -52,7 +52,10 @@ Host: ${url.host}
         return new Response(body, {
           headers: {
             "Content-Type": "text/plain; charset=utf-8",
-            "Cache-Control": "public, max-age=86400",
+            // Short cache (1h) so policy edits — adding/removing Disallow rules,
+            // changing the Sitemap URL — reach crawlers quickly. The 24h
+            // previous value caused stale robots policy after CMS edits.
+            "Cache-Control": "public, max-age=3600",
           },
         });
       },
