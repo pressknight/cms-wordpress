@@ -52,7 +52,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico" },
+      // SVG favicon (no /favicon.ico file ships in the build — pointing at a
+      // missing .ico returns 404 HTML, which crawlers parse and waste budget on).
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://jpwmxbwdiyclaunbvwii.supabase.co", crossOrigin: "anonymous" },
