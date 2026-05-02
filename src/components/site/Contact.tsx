@@ -198,7 +198,7 @@ export function Contact() {
               <form
                 onSubmit={onSubmit}
                 noValidate
-                className="rounded-2xl border border-border/60 bg-white/[0.02] p-6 backdrop-blur sm:p-8"
+                className="rounded-2xl border-2 border-primary/30 bg-surface-elevated/80 p-6 shadow-glow-sm backdrop-blur-xl sm:p-8"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Your name" error={errors.name}>
