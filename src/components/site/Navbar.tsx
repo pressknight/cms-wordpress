@@ -30,8 +30,15 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
     >
       <nav
+        style={{
+          backdropFilter: "blur(28px) saturate(180%)",
+          WebkitBackdropFilter: "blur(28px) saturate(180%)",
+          backgroundColor: scrolled
+            ? "oklch(0.05 0.008 260 / 0.72)"
+            : "oklch(0.06 0.008 260 / 0.55)",
+        }}
         className={`flex w-full max-w-6xl items-center justify-between rounded-full border px-4 py-3 transition-all duration-500 sm:px-6 ${
-          scrolled ? "glass-strong border-border/60 shadow-elegant" : "border-transparent"
+          scrolled ? "border-border/60 shadow-elegant" : "border-border/30"
         }`}
       >
         <Link to="/" className="flex items-center gap-2.5">
