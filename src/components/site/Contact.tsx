@@ -305,7 +305,7 @@ export function Contact() {
 }
 
 const inputCls =
-  "mt-1.5 w-full rounded-xl border border-border/60 bg-background/40 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 backdrop-blur transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "mt-2 w-full rounded-xl border border-border bg-background/80 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 backdrop-blur transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 hover:border-border/80";
 
 function Field({
   label,
@@ -317,7 +317,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+    <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/80">
       {label}
       {children}
       {error && (
