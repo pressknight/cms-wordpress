@@ -100,6 +100,15 @@ export function buildMeta(p: PageMeta) {
     ],
     links: [
       ...(p.noCanonical ? [] : [{ rel: "canonical", href: url }]),
+      // Self-referencing hreflang for international SEO. The site is currently
+      // English-only; x-default + en signals to Google that this URL serves a
+      // global English audience and prevents geo-mismatched ranking penalties.
+      ...(p.noCanonical
+        ? []
+        : [
+            { rel: "alternate", hrefLang: "en", href: url },
+            { rel: "alternate", hrefLang: "x-default", href: url },
+          ]),
       // Surface the sitemap on every page so crawlers can discover it from
       // any entry URL, not just /robots.txt.
       { rel: "sitemap", type: "application/xml", href: `${SITE.origin}/sitemap.xml` },
