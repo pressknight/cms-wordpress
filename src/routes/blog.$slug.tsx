@@ -183,7 +183,8 @@ function BlogPostPage() {
             >
               <img
                 src={post.cover_image_url}
-                alt={post.title}
+                alt={`${post.title} — article cover image on the Ai PressKnight blog`}
+                loading="eager"
                 className="aspect-[16/9] w-full object-cover"
               />
             </motion.div>
