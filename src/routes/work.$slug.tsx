@@ -24,16 +24,26 @@ export const Route = createFileRoute("/work/$slug")({
     const cs = loaderData?.study;
     const slug = params?.slug ?? "";
     if (!cs) return { meta: [{ title: "Case Study — Ai PressKnight" }] };
-    const title = cs.seo_title || `${cs.title} — Ai PressKnight`;
+    const title = cs.seo_title || `${cs.title} | Web Development Case Study — Ai PressKnight`;
     const description = cs.seo_description || cs.summary || "";
     const image = cs.og_image_url || cs.hero_image_url || undefined;
     const path = `/work/${slug}`;
+    const keywords = [
+      cs.industry,
+      cs.client,
+      cs.technologies,
+      "web development case study",
+      "ai pressknight portfolio",
+    ]
+      .filter(Boolean)
+      .join(", ");
     const base = buildMeta({
       title,
       description,
       path,
       image: image ?? undefined,
       type: "article",
+      keywords,
     });
     return {
       ...base,
