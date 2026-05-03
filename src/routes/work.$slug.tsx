@@ -231,7 +231,7 @@ function CaseStudyPage() {
                   transition={{ duration: 0.6, delay: i * 0.06 }}
                   className="overflow-hidden rounded-2xl border border-border/60 shadow-card"
                 >
-                  <img src={src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img src={src} alt={`${cs.title} project gallery image ${i + 1}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </motion.div>
               ))}
             </div>
