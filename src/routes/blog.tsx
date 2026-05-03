@@ -108,7 +108,7 @@ function BlogIndex() {
                       {featured.cover_image_url && (
                         <img
                           src={featured.cover_image_url}
-                          alt={featured.title}
+                          alt={`${featured.title} — featured article on the Ai PressKnight blog`}
                           loading="eager"
                           className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                         />
@@ -171,7 +171,7 @@ function BlogIndex() {
                         {p.cover_image_url && (
                           <img
                             src={p.cover_image_url}
-                            alt={p.title}
+                            alt={`${p.title} — Ai PressKnight web development article`}
                             loading="lazy"
                             className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                           />
