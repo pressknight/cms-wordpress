@@ -8,21 +8,16 @@ import { usePosts, useBlogCategories } from "@/lib/cms";
 import { useState } from "react";
 import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
-const TITLE = "Insights & Articles — Ai PressKnight";
+const TITLE = "Web Development Blog & Insights | Ai PressKnight Studio Journal";
 const DESCRIPTION =
-  "Strategy, engineering, and design notes from the Ai PressKnight studio. Real lessons from shipping premium websites.";
+  "Expert articles on web development, UI/UX design, SEO, performance, and digital strategy from the Ai PressKnight studio — practical insights for agencies, founders, and product teams.";
+const KEYWORDS =
+  "web development blog, ui ux design articles, seo insights, web performance, react best practices, agency journal, frontend development tips, conversion optimization";
 
 export const Route = createFileRoute("/blog")({
   component: BlogIndex,
   head: () => {
-    // noCanonical: this route acts as a layout parent for /blog/$slug.
-    // TanStack Router merges head() from all matched routes and does NOT
-    // dedupe <link> tags — emitting a canonical here would render two
-    // <link rel="canonical"> tags on every detail page (Google picks the
-    // first, which de-canonicalizes detail posts back to the listing).
-    // For the listing page itself, omitting canonical is fine: Google
-    // treats the absence of a canonical as self-canonical.
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog", noCanonical: true });
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog", noCanonical: true, keywords: KEYWORDS });
     return {
       ...base,
       scripts: [
