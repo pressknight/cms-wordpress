@@ -56,11 +56,15 @@ export function buildMeta(p: PageMeta) {
     meta: [
       { title: p.title },
       { name: "description", content: description },
+      ...(p.keywords ? [{ name: "keywords", content: p.keywords }] : []),
       {
         name: "robots",
         content:
           "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
       },
+      { name: "googlebot", content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" },
+      { name: "bingbot", content: "index,follow" },
+      { httpEquiv: "content-language", content: "en" },
       // Reinforce site_name + locale on every page so social platforms always
       // attribute the share to the same brand regardless of which environment
       // (preview / production / custom domain) renders the page. The root route
