@@ -30,6 +30,8 @@ export interface PageMeta {
   publishedTime?: string;
   modifiedTime?: string;
   authorName?: string;
+  /** Comma-separated keywords for the page (used by some search engines + AI crawlers). */
+  keywords?: string;
   /**
    * When true, omit the <link rel="canonical"> tag. Use this on parent
    * layout routes (e.g. `/blog`, `/work`) whose `head()` is merged into
