@@ -25,10 +25,13 @@ export const Route = createFileRoute("/blog/$slug")({
     const p = loaderData?.post;
     const slug = params?.slug ?? "";
     if (!p) return { meta: [{ title: "Post — Ai PressKnight" }] };
-    const title = p.seo_title || `${p.title} — Ai PressKnight`;
+    const title = p.seo_title || `${p.title} | Ai PressKnight Blog`;
     const description = p.seo_description || p.excerpt || "";
     const image = p.og_image_url || p.cover_image_url || undefined;
     const path = `/blog/${slug}`;
+    const keywords = [p.category_slug, "web development", "ui ux design", "seo", "ai pressknight"]
+      .filter(Boolean)
+      .join(", ");
     const base = buildMeta({
       title,
       description,
@@ -37,6 +40,7 @@ export const Route = createFileRoute("/blog/$slug")({
       type: "article",
       publishedTime: p.published_at ?? undefined,
       authorName: p.author_name ?? undefined,
+      keywords,
     });
     return {
       ...base,
