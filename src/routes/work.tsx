@@ -73,7 +73,7 @@ function WorkIndex() {
                       {cs.hero_image_url && (
                         <img
                           src={cs.hero_image_url}
-                          alt={cs.title}
+                          alt={`${cs.title} case study — ${cs.industry || "web development"} project by Ai PressKnight`}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                         />
