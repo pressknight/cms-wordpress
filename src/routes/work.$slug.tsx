@@ -147,7 +147,7 @@ function CaseStudyPage() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="overflow-hidden rounded-3xl border border-border/60 shadow-elegant"
           >
-            <img src={cs.hero_image_url} alt={cs.title} className="aspect-[16/9] w-full object-cover" />
+            <img src={cs.hero_image_url} alt={`${cs.title} — ${cs.industry || "web development"} case study hero by Ai PressKnight`} loading="eager" className="aspect-[16/9] w-full object-cover" />
           </motion.div>
         </div>
       )}
