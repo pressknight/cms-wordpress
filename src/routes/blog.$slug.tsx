@@ -25,10 +25,13 @@ export const Route = createFileRoute("/blog/$slug")({
     const p = loaderData?.post;
     const slug = params?.slug ?? "";
     if (!p) return { meta: [{ title: "Post — Ai PressKnight" }] };
-    const title = p.seo_title || `${p.title} — Ai PressKnight`;
+    const title = p.seo_title || `${p.title} | Ai PressKnight Blog`;
     const description = p.seo_description || p.excerpt || "";
     const image = p.og_image_url || p.cover_image_url || undefined;
     const path = `/blog/${slug}`;
+    const keywords = [p.category_slug, "web development", "ui ux design", "seo", "ai pressknight"]
+      .filter(Boolean)
+      .join(", ");
     const base = buildMeta({
       title,
       description,
@@ -37,6 +40,7 @@ export const Route = createFileRoute("/blog/$slug")({
       type: "article",
       publishedTime: p.published_at ?? undefined,
       authorName: p.author_name ?? undefined,
+      keywords,
     });
     return {
       ...base,
@@ -146,7 +150,7 @@ function BlogPostPage() {
                     {post.author_image_url ? (
                       <img
                         src={post.author_image_url}
-                        alt={post.author_name}
+                        alt={`${post.author_name}, author at Ai PressKnight`}
                         className="h-9 w-9 rounded-full object-cover"
                       />
                     ) : (
@@ -183,7 +187,8 @@ function BlogPostPage() {
             >
               <img
                 src={post.cover_image_url}
-                alt={post.title}
+                alt={`${post.title} — article cover image on the Ai PressKnight blog`}
+                loading="eager"
                 className="aspect-[16/9] w-full object-cover"
               />
             </motion.div>
@@ -223,7 +228,7 @@ function BlogPostPage() {
                     {p.cover_image_url && (
                       <img
                         src={p.cover_image_url}
-                        alt={p.title}
+                        alt={`${p.title} — related Ai PressKnight article`}
                         className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
                       />
                     )}

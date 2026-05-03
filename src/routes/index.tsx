@@ -37,9 +37,11 @@ const Footer = lazy(() =>
   import("@/components/site/Footer").then((m) => ({ default: m.Footer })),
 );
 
-const TITLE = "Ai PressKnight — Premium Web Development Studio";
+const TITLE = "Ai PressKnight | Premium Web Development Agency & Design Studio";
 const DESCRIPTION =
-  "Boutique web studio crafting premium, high-performance websites for ambitious brands. Strategy, design, engineering — done right.";
+  "Ai PressKnight is a global web development agency building premium, high-performance websites, custom WordPress, and SEO-optimized digital experiences for ambitious brands worldwide.";
+const KEYWORDS =
+  "web development agency, premium web design, custom website development, wordpress development, headless cms, seo optimization, ui ux design studio, react development, next.js agency, ecommerce website, landing page design, performance optimization, international web agency";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -49,6 +51,7 @@ export const Route = createFileRoute("/")({
       description: DESCRIPTION,
       path: "/",
       type: "website",
+      keywords: KEYWORDS,
     });
     return {
       ...base,
@@ -61,6 +64,7 @@ export const Route = createFileRoute("/")({
             name: TITLE,
             url: SITE.origin + "/",
             description: DESCRIPTION,
+            inLanguage: "en",
             isPartOf: { "@id": `${SITE.origin}/#website` },
             primaryImageOfPage: { "@type": "ImageObject", url: SITE.defaultImage },
           }),

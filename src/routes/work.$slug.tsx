@@ -24,16 +24,26 @@ export const Route = createFileRoute("/work/$slug")({
     const cs = loaderData?.study;
     const slug = params?.slug ?? "";
     if (!cs) return { meta: [{ title: "Case Study — Ai PressKnight" }] };
-    const title = cs.seo_title || `${cs.title} — Ai PressKnight`;
+    const title = cs.seo_title || `${cs.title} | Web Development Case Study — Ai PressKnight`;
     const description = cs.seo_description || cs.summary || "";
     const image = cs.og_image_url || cs.hero_image_url || undefined;
     const path = `/work/${slug}`;
+    const keywords = [
+      cs.industry,
+      cs.client,
+      cs.technologies,
+      "web development case study",
+      "ai pressknight portfolio",
+    ]
+      .filter(Boolean)
+      .join(", ");
     const base = buildMeta({
       title,
       description,
       path,
       image: image ?? undefined,
       type: "article",
+      keywords,
     });
     return {
       ...base,
@@ -147,7 +157,7 @@ function CaseStudyPage() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="overflow-hidden rounded-3xl border border-border/60 shadow-elegant"
           >
-            <img src={cs.hero_image_url} alt={cs.title} className="aspect-[16/9] w-full object-cover" />
+            <img src={cs.hero_image_url} alt={`${cs.title} — ${cs.industry || "web development"} case study hero by Ai PressKnight`} loading="eager" className="aspect-[16/9] w-full object-cover" />
           </motion.div>
         </div>
       )}
@@ -231,7 +241,7 @@ function CaseStudyPage() {
                   transition={{ duration: 0.6, delay: i * 0.06 }}
                   className="overflow-hidden rounded-2xl border border-border/60 shadow-card"
                 >
-                  <img src={src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img src={src} alt={`${cs.title} project gallery image ${i + 1}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </motion.div>
               ))}
             </div>

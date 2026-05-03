@@ -7,21 +7,16 @@ import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies } from "@/lib/cms";
 import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
-const TITLE = "Selected Work — Ai PressKnight Case Studies";
+const TITLE = "Case Studies & Portfolio | Ai PressKnight Web Development Agency";
 const DESCRIPTION =
-  "Detailed case studies from recent Ai PressKnight projects: the brief, the build, the outcome.";
+  "Explore Ai PressKnight's portfolio of premium web development case studies — custom websites, SaaS platforms, ecommerce builds, and brand experiences delivered for global clients.";
+const KEYWORDS =
+  "web development portfolio, agency case studies, custom website examples, saas web design, ecommerce case study, premium web projects, react portfolio, wordpress case studies, ui ux portfolio";
 
 export const Route = createFileRoute("/work")({
   component: WorkIndex,
   head: () => {
-    // noCanonical: this route is a layout parent for /work/$slug. TanStack
-    // Router merges head() from all matched routes and does NOT dedupe
-    // <link> tags, so emitting a canonical here would produce two
-    // <link rel="canonical"> tags on every case-study page and Google
-    // would pick the first (the listing URL), de-canonicalizing every
-    // detail page. Listing pages without an explicit canonical are
-    // treated as self-canonical by Google, which is the desired behavior.
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work", noCanonical: true });
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work", noCanonical: true, keywords: KEYWORDS });
     return {
       ...base,
       scripts: [
@@ -78,7 +73,7 @@ function WorkIndex() {
                       {cs.hero_image_url && (
                         <img
                           src={cs.hero_image_url}
-                          alt={cs.title}
+                          alt={`${cs.title} case study — ${cs.industry || "web development"} project by Ai PressKnight`}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                         />

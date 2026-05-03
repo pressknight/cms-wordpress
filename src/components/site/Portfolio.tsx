@@ -41,7 +41,7 @@ export function Portfolio() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={p.image_url || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
-                    alt={p.title}
+                    alt={`${p.title} — ${p.category} web development project by Ai PressKnight`}
                     loading="lazy"
                     width={1024}
                     height={768}
