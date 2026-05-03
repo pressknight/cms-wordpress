@@ -73,7 +73,7 @@ export function Testimonials() {
                 </p>
                 <div className="mt-10 flex items-center gap-3">
                   {q.image_url ? (
-                    <img src={q.image_url} alt={q.client_name} className="h-11 w-11 rounded-full object-cover shadow-glow-sm" />
+                    <img src={q.image_url} alt={`Portrait of ${q.client_name}, client testimonial for Ai PressKnight`} loading="lazy" width={44} height={44} className="h-11 w-11 rounded-full object-cover shadow-glow-sm" />
                   ) : (
                     <div className="grid h-11 w-11 place-items-center rounded-full bg-gradient-primary text-sm font-semibold text-primary-foreground shadow-glow-sm">
                       {q.client_name.charAt(0)}
