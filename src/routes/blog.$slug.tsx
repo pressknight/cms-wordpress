@@ -146,7 +146,7 @@ function BlogPostPage() {
                     {post.author_image_url ? (
                       <img
                         src={post.author_image_url}
-                        alt={post.author_name}
+                        alt={`${post.author_name}, author at Ai PressKnight`}
                         className="h-9 w-9 rounded-full object-cover"
                       />
                     ) : (
@@ -224,7 +224,7 @@ function BlogPostPage() {
                     {p.cover_image_url && (
                       <img
                         src={p.cover_image_url}
-                        alt={p.title}
+                        alt={`${p.title} — related Ai PressKnight article`}
                         className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
                       />
                     )}
