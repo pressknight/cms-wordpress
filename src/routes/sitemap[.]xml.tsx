@@ -37,11 +37,12 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const entries: UrlEntry[] = [
           { loc: "/", lastmod: today, changefreq: "weekly", priority: "1.0" },
+          { loc: "/services", lastmod: today, changefreq: "monthly", priority: "0.9" },
           { loc: "/work", lastmod: today, changefreq: "weekly", priority: "0.9" },
+          { loc: "/process", lastmod: today, changefreq: "monthly", priority: "0.7" },
+          { loc: "/about", lastmod: today, changefreq: "monthly", priority: "0.8" },
           { loc: "/blog", lastmod: today, changefreq: "weekly", priority: "0.9" },
-          // Contact lives as a section on the homepage — surface the anchor so
-          // it can be deep-linked from search results.
-          { loc: "/#contact", lastmod: today, changefreq: "monthly", priority: "0.8" },
+          { loc: "/contact", lastmod: today, changefreq: "monthly", priority: "0.8" },
         ];
 
         for (const p of postsRes.data ?? []) {
