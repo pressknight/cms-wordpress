@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSetting, useCollection } from "@/lib/cms";
-import { subscribeNewsletter } from "@/server/newsletter.functions";
+
 
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
   Facebook, Instagram, Linkedin, Twitter, Youtube, Github,
@@ -58,8 +58,18 @@ export function Footer() {
     if (!email.trim()) return;
     setSubmitting(true);
     try {
-      const res = await subscribeNewsletter({ data: { email: email.trim() } });
-      toast.success(res?.alreadySubscribed ? "You're already subscribed!" : "Subscribed — thanks!");
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        alreadySubscribed?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) throw new Error(data.error ?? "Subscription failed.");
+      toast.success(data.alreadySubscribed ? "You're already subscribed!" : "Subscribed — thanks!");
       setEmail("");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Subscription failed.");
