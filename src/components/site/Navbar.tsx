@@ -4,11 +4,12 @@ import { Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 const links = [
-  { label: "Services", href: "/#services", to: "/", hash: "services" },
-  { label: "Work", href: "/work", to: "/work" },
-  { label: "Journal", href: "/blog", to: "/blog" },
-  { label: "Process", href: "/#process", to: "/", hash: "process" },
-  { label: "Contact", href: "/#contact", to: "/", hash: "contact" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Process", href: "/process" },
+  { label: "About", href: "/about" },
+  { label: "Journal", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export function Navbar() {
@@ -65,7 +66,7 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <a
-            href="/#contact"
+            href="/contact"
             className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-glow-sm transition-all hover:shadow-glow"
           >
             Start a Project
@@ -100,7 +101,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="/#contact"
+              href="/contact"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-lg bg-gradient-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
             >

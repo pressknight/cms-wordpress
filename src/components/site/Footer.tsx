@@ -1,10 +1,13 @@
+import { useState } from "react";
 import {
   Mail, MapPin, Phone,
   Facebook, Instagram, Linkedin, Twitter, Youtube, Github,
-  Sparkles,
+  Sparkles, Loader2,
   type LucideIcon,
 } from "lucide-react";
+import { toast } from "sonner";
 import { useSetting, useCollection } from "@/lib/cms";
+import { subscribeNewsletter } from "@/server/newsletter.functions";
 
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
   Facebook, Instagram, Linkedin, Twitter, Youtube, Github,
@@ -46,6 +49,24 @@ export function Footer() {
   const { data: socials } = useCollection<SocialLink>("social_links");
   const services = (links ?? []).filter((l) => l.category === "services");
   const copyright = f.copyright.replace("{year}", String(new Date().getFullYear()));
+
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  async function onSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitting(true);
+    try {
+      const res = await subscribeNewsletter({ data: { email: email.trim() } });
+      toast.success(res?.alreadySubscribed ? "You're already subscribed!" : "Subscribed — thanks!");
+      setEmail("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Subscription failed.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <footer className="relative overflow-hidden border-t border-border/60 pt-20">
@@ -99,19 +120,24 @@ export function Footer() {
               {f.newsletter_description}
             </p>
             <form
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={onSubscribe}
               className="mt-5 flex overflow-hidden rounded-full border border-border/60 bg-white/[0.02] focus-within:border-primary/50"
             >
               <input
                 type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 className="flex-1 bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-gradient-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-glow-sm"
+                disabled={submitting}
+                className="inline-flex items-center gap-1.5 bg-gradient-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-glow-sm disabled:opacity-70"
               >
-                Subscribe
+                {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                {submitting ? "…" : "Subscribe"}
               </button>
             </form>
 
