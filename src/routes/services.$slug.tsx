@@ -186,7 +186,7 @@ function ServiceDetailPage() {
           </p>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {service.highlights.map((h) => (
+            {service.highlights.map((h: string) => (
               <div
                 key={h}
                 className="premium-card flex items-start gap-3 p-5 text-sm leading-relaxed"
