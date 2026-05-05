@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-const AUDIENCE_ID = "79e3e2102f96704ee7392fb5dab68200-us19";
+const AUDIENCE_ID = "59ab97a7f5";
 const Schema = z.object({ email: z.string().trim().email().max(255) });
 
 export const Route = createFileRoute("/api/newsletter")({
@@ -50,14 +50,17 @@ export const Route = createFileRoute("/api/newsletter")({
 
         if (res.ok) return Response.json({ ok: true });
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+        const title = typeof data?.title === "string" ? (data.title as string) : "";
         if (
           res.status === 400 &&
-          typeof data?.title === "string" &&
-          (data.title as string).toLowerCase().includes("member exists")
+          (title.toLowerCase().includes("member exists") ||
+            title.toLowerCase().includes("already a list member"))
         ) {
           return Response.json({ ok: true, alreadySubscribed: true });
         }
-        const detail = typeof data?.detail === "string" ? data.detail : "Subscription failed.";
+        const detail =
+          typeof data?.detail === "string" ? (data.detail as string) : "Subscription failed.";
+        console.error("Mailchimp error", res.status, title, detail);
         return Response.json({ error: detail }, { status: 400 });
       },
     },

@@ -109,17 +109,28 @@ export function Footer() {
           <div>
             <h4 className="font-display text-base font-semibold">Contact Us</h4>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 text-primary" />
-                {f.phone}
+              <li>
+                <a href={`tel:${(f.phone ?? "").replace(/\s+/g, "")}`} className="flex items-center gap-2.5 transition-colors hover:text-foreground">
+                  <Phone className="h-3.5 w-3.5 text-primary" />
+                  {f.phone}
+                </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 text-primary" />
-                {f.email}
+              <li>
+                <a href={`mailto:${f.email}`} className="flex items-center gap-2.5 transition-colors hover:text-foreground">
+                  <Mail className="h-3.5 w-3.5 text-primary" />
+                  {f.email}
+                </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 text-primary" />
-                <span>{f.address}</span>
+              <li>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.address ?? "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 transition-colors hover:text-foreground"
+                >
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 text-primary" />
+                  <span>{f.address}</span>
+                </a>
               </li>
             </ul>
           </div>

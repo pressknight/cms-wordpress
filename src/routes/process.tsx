@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHero } from "@/components/site/PageHero";
 import { Process } from "@/components/site/Process";
 import { WhyUs } from "@/components/site/WhyUs";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
@@ -23,6 +24,11 @@ export const Route = createFileRoute("/process")({
 function ProcessPage() {
   return (
     <PageShell>
+      <PageHero
+        eyebrow="How we work"
+        title="A transparent, predictable process"
+        description="Four phases, clear deliverables and weekly check-ins — so you always know exactly where your project stands."
+      />
       <Process />
       <WhyUs />
       <CtaBlockSection blockKey="default" />

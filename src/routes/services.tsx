@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHero } from "@/components/site/PageHero";
 import { Services } from "@/components/site/Services";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { buildMeta } from "@/lib/seo";
@@ -23,6 +24,11 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <PageShell>
+      <PageHero
+        eyebrow="What we do"
+        title="Services built for ambitious brands"
+        description="From engineering to design — end-to-end teams that ship premium digital products."
+      />
       <Services />
       <CtaBlockSection blockKey="default" />
     </PageShell>
