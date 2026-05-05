@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHero } from "@/components/site/PageHero";
 import { Team } from "@/components/site/Team";
 import { Stats } from "@/components/site/Stats";
 import { WhyUs } from "@/components/site/WhyUs";
@@ -24,6 +25,11 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <PageShell>
+      <PageHero
+        eyebrow="About us"
+        title="Crafting premium digital experiences"
+        description="A small, senior team of engineers, designers and strategists partnering with ambitious brands worldwide."
+      />
       <Stats />
       <Team />
       <WhyUs />
