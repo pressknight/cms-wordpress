@@ -104,9 +104,30 @@ export function Contact() {
         .single();
       if (error) throw error;
 
+      // Web3Forms submission (best-effort; surfaces error if it fails outright)
+      try {
+        const w3 = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: "f92f4f24-f881-4225-be94-27824d2db038",
+            subject: `New inquiry from ${parsed.data.name}`,
+            from_name: parsed.data.name,
+            email: parsed.data.email,
+            business_name: parsed.data.business_name || "—",
+            project_type: parsed.data.project_type || "—",
+            message: parsed.data.message,
+          }),
+        });
+        const w3json = await w3.json().catch(() => ({}));
+        if (!w3.ok || w3json?.success === false) {
+          console.warn("Web3Forms error:", w3json);
+        }
+      } catch (w3err) {
+        console.warn("Web3Forms request failed:", w3err);
+      }
+
       // Fire notification email (best-effort; do not block UX on failure).
-      // Only the lead id is sent — the function looks up the row server-side
-      // so it cannot be abused as an open relay to arbitrary email addresses.
       if (insertedLead?.id) {
         void supabase.functions
           .invoke("notify-lead", { body: { lead_id: insertedLead.id } })
