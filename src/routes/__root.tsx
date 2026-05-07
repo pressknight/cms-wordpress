@@ -41,6 +41,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#0b0b14" },
+      { name: "google-site-verification", content: "ufFZmqGx8F4wW1-okvDNxJb9ztlDOPQjBqwpCN9kxqU" },
       // Site-wide brand identity only — per-page title/description/og:image are
       // emitted by each route's head() via buildMeta() and override these.
       // Keeping og:title / og:image / twitter:image at the root would override
