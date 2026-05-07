@@ -45,6 +45,25 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: "/contact", lastmod: today, changefreq: "monthly", priority: "0.8" },
         ];
 
+        // Static service detail routes (defined in src/routes/services.$slug.tsx)
+        const staticServiceSlugs = [
+          "web-development",
+          "ai-development",
+          "mobile-app-development",
+          "saas-design",
+          "wordpress-development",
+          "shopify-store",
+          "graphic-design",
+        ];
+        for (const slug of staticServiceSlugs) {
+          entries.push({
+            loc: `/services/${slug}`,
+            lastmod: today,
+            changefreq: "monthly",
+            priority: "0.8",
+          });
+        }
+
         for (const p of postsRes.data ?? []) {
           entries.push({
             loc: `/blog/${p.slug}`,
