@@ -4,7 +4,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { PageHero } from "@/components/site/PageHero";
 import { Contact } from "@/components/site/Contact";
 import { useSetting, useCollection } from "@/lib/cms";
-import { buildMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMeta, SITE } from "@/lib/seo";
 
 const TITLE = "Contact Ai PressKnight | Start a Web Project";
 const DESCRIPTION =
@@ -12,14 +12,35 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
-  head: () =>
-    buildMeta({
+  head: () => {
+    const base = buildMeta({
       title: TITLE,
       description: DESCRIPTION,
       path: "/contact",
       keywords:
         "contact ai pressknight, hire web development agency, project inquiry, web design quote, dhaka bangladesh web agency",
-    }),
+    });
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            url: `${SITE.origin}/contact`,
+            name: TITLE,
+            description: DESCRIPTION,
+            mainEntity: { "@id": `${SITE.origin}/#organization` },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])),
+        },
+      ],
+    };
+  },
 });
 
 interface FooterData {
