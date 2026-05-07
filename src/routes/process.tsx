@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Process } from "@/components/site/Process";
 import { WhyUs } from "@/components/site/WhyUs";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
-import { buildMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
 const TITLE = "Our Process | Ai PressKnight";
 const DESCRIPTION =
@@ -12,13 +12,23 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/process")({
   component: ProcessPage,
-  head: () =>
-    buildMeta({
+  head: () => {
+    const base = buildMeta({
       title: TITLE,
       description: DESCRIPTION,
       path: "/process",
       keywords: "web development process, agency workflow, project methodology, design process",
-    }),
+    });
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(breadcrumbJsonLd([{ name: "Process", path: "/process" }])),
+        },
+      ],
+    };
+  },
 });
 
 function ProcessPage() {
