@@ -130,15 +130,57 @@ export const Route = createFileRoute("/services/$slug")({
   head: ({ loaderData }) => {
     const s = loaderData?.service;
     const title = s
-      ? `${s.title} | Ai PressKnight`
+      ? `${s.title} Services | Ai PressKnight Web Studio`
       : "Service | Ai PressKnight";
     const description = s?.description ?? "Premium digital services by Ai PressKnight.";
-    return buildMeta({
+    const path = `/services/${s?.slug ?? ""}`;
+    const base = buildMeta({
       title,
       description,
-      path: `/services/${s?.slug ?? ""}`,
+      path,
       keywords: s?.keywords,
     });
+    if (!s) return base;
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: s.title,
+            serviceType: s.title,
+            description: s.description,
+            url: `${SITE.origin}${path}`,
+            provider: { "@id": `${SITE.origin}/#organization` },
+            areaServed: { "@type": "Place", name: "Worldwide" },
+            availableChannel: {
+              "@type": "ServiceChannel",
+              serviceUrl: `${SITE.origin}${path}`,
+            },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: `${s.title} deliverables`,
+              itemListElement: s.highlights.map((h, i) => ({
+                "@type": "Offer",
+                position: i + 1,
+                itemOffered: { "@type": "Service", name: h },
+              })),
+            },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Services", path: "/services" },
+              { name: s.title, path },
+            ]),
+          ),
+        },
+      ],
+    };
   },
   component: ServiceDetailPage,
   errorComponent: ({ error, reset }) => (
