@@ -5,7 +5,7 @@ import { Team } from "@/components/site/Team";
 import { Stats } from "@/components/site/Stats";
 import { WhyUs } from "@/components/site/WhyUs";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
-import { buildMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
 const TITLE = "About Us | Ai PressKnight Web Studio";
 const DESCRIPTION =
@@ -13,13 +13,23 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
-  head: () =>
-    buildMeta({
+  head: () => {
+    const base = buildMeta({
       title: TITLE,
       description: DESCRIPTION,
       path: "/about",
       keywords: "about ai pressknight, web agency team, design studio, web development experts",
-    }),
+    });
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(breadcrumbJsonLd([{ name: "About", path: "/about" }])),
+        },
+      ],
+    };
+  },
 });
 
 function AboutPage() {

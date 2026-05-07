@@ -13,6 +13,14 @@ export const SITE = {
   defaultImage:
     "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9aec00e9-36af-49c6-9ceb-29a3610f7b7d",
   twitter: "@aipressknight",
+  email: "aipress.knight.jvai@gmail.com",
+  phone: "+8801401075517",
+  linkedin: "https://www.linkedin.com/in/orkidbiswas/",
+  address: {
+    locality: "Dhaka",
+    region: "Dhaka",
+    country: "BD",
+  },
 } as const;
 
 export function abs(path: string): string {
