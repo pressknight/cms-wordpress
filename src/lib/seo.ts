@@ -127,14 +127,41 @@ export function buildMeta(p: PageMeta) {
 export type BreadcrumbItem = { name: string; path: string };
 
 export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
+  // Anchor the BreadcrumbList to the deepest path so each page emits a
+  // unique @id — prevents Google from collapsing duplicate breadcrumb nodes
+  // across the site into a single entity.
+  const last = items[items.length - 1];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${abs(last?.path ?? "/")}#breadcrumb`,
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
       item: abs(it.path),
+    })),
+  };
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/**
+ * FAQPage JSON-LD with a stable @id per page so Google can attribute the
+ * FAQ to the right URL when multiple pages emit FAQ blocks.
+ */
+export function faqJsonLd(path: string, items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${abs(path)}#faq`,
+    mainEntity: items.map((i) => ({
+      "@type": "Question",
+      name: i.question,
+      acceptedAnswer: { "@type": "Answer", text: i.answer },
     })),
   };
 }
