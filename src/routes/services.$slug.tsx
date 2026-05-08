@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
-import { breadcrumbJsonLd, buildMeta, SITE } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMeta, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { getIcon } from "@/lib/icon-map";
 
 interface ServiceDetail {
