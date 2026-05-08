@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SitemapWorkDotxmlRouteImport } from './routes/sitemap-work[.]xml'
+import { Route as SitemapServicesDotxmlRouteImport } from './routes/sitemap-services[.]xml'
+import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
+import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ProcessRouteImport } from './routes/process'
@@ -33,6 +37,26 @@ const WorkRoute = WorkRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapWorkDotxmlRoute = SitemapWorkDotxmlRouteImport.update({
+  id: '/sitemap-work.xml',
+  path: '/sitemap-work.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapServicesDotxmlRoute = SitemapServicesDotxmlRouteImport.update({
+  id: '/sitemap-services.xml',
+  path: '/sitemap-services.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
+  id: '/sitemap-pages.xml',
+  path: '/sitemap-pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapBlogDotxmlRoute = SitemapBlogDotxmlRouteImport.update({
+  id: '/sitemap-blog.xml',
+  path: '/sitemap-blog.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -111,6 +135,10 @@ export interface FileRoutesByFullPath {
   '/process': typeof ProcessRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
+  '/sitemap-work.xml': typeof SitemapWorkDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRouteWithChildren
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -128,6 +156,10 @@ export interface FileRoutesByTo {
   '/process': typeof ProcessRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
+  '/sitemap-work.xml': typeof SitemapWorkDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRouteWithChildren
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -146,6 +178,10 @@ export interface FileRoutesById {
   '/process': typeof ProcessRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
+  '/sitemap-work.xml': typeof SitemapWorkDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRouteWithChildren
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -165,6 +201,10 @@ export interface FileRouteTypes {
     | '/process'
     | '/robots.txt'
     | '/services'
+    | '/sitemap-blog.xml'
+    | '/sitemap-pages.xml'
+    | '/sitemap-services.xml'
+    | '/sitemap-work.xml'
     | '/sitemap.xml'
     | '/work'
     | '/api/newsletter'
@@ -182,6 +222,10 @@ export interface FileRouteTypes {
     | '/process'
     | '/robots.txt'
     | '/services'
+    | '/sitemap-blog.xml'
+    | '/sitemap-pages.xml'
+    | '/sitemap-services.xml'
+    | '/sitemap-work.xml'
     | '/sitemap.xml'
     | '/work'
     | '/api/newsletter'
@@ -199,6 +243,10 @@ export interface FileRouteTypes {
     | '/process'
     | '/robots.txt'
     | '/services'
+    | '/sitemap-blog.xml'
+    | '/sitemap-pages.xml'
+    | '/sitemap-services.xml'
+    | '/sitemap-work.xml'
     | '/sitemap.xml'
     | '/work'
     | '/api/newsletter'
@@ -217,6 +265,10 @@ export interface RootRouteChildren {
   ProcessRoute: typeof ProcessRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ServicesRoute: typeof ServicesRouteWithChildren
+  SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
+  SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
+  SitemapServicesDotxmlRoute: typeof SitemapServicesDotxmlRoute
+  SitemapWorkDotxmlRoute: typeof SitemapWorkDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRouteWithChildren
   ApiNewsletterRoute: typeof ApiNewsletterRoute
@@ -236,6 +288,34 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-work.xml': {
+      id: '/sitemap-work.xml'
+      path: '/sitemap-work.xml'
+      fullPath: '/sitemap-work.xml'
+      preLoaderRoute: typeof SitemapWorkDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-services.xml': {
+      id: '/sitemap-services.xml'
+      path: '/sitemap-services.xml'
+      fullPath: '/sitemap-services.xml'
+      preLoaderRoute: typeof SitemapServicesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pages.xml': {
+      id: '/sitemap-pages.xml'
+      path: '/sitemap-pages.xml'
+      fullPath: '/sitemap-pages.xml'
+      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-blog.xml': {
+      id: '/sitemap-blog.xml'
+      path: '/sitemap-blog.xml'
+      fullPath: '/sitemap-blog.xml'
+      preLoaderRoute: typeof SitemapBlogDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -374,6 +454,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessRoute: ProcessRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ServicesRoute: ServicesRouteWithChildren,
+  SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
+  SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
+  SitemapServicesDotxmlRoute: SitemapServicesDotxmlRoute,
+  SitemapWorkDotxmlRoute: SitemapWorkDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRouteWithChildren,
   ApiNewsletterRoute: ApiNewsletterRoute,

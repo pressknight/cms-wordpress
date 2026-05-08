@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { CtaBlockSection } from "@/components/site/CtaBlock";
-import { breadcrumbJsonLd, buildMeta, SITE } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMeta, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { getIcon } from "@/lib/icon-map";
 
 interface ServiceDetail {
@@ -146,29 +146,35 @@ export const Route = createFileRoute("/services/$slug")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: s.title,
-            serviceType: s.title,
-            description: s.description,
-            url: `${SITE.origin}${path}`,
-            provider: { "@id": `${SITE.origin}/#organization` },
-            areaServed: { "@type": "Place", name: "Worldwide" },
-            availableChannel: {
-              "@type": "ServiceChannel",
-              serviceUrl: `${SITE.origin}${path}`,
-            },
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: `${s.title} deliverables`,
-              itemListElement: s.highlights.map((h, i) => ({
-                "@type": "Offer",
-                position: i + 1,
-                itemOffered: { "@type": "Service", name: h },
-              })),
-            },
-          }),
+          children: JSON.stringify(
+            serviceJsonLd({
+              title: s.title,
+              description: s.description,
+              path,
+              highlights: s.highlights,
+            }),
+          ),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            faqJsonLd(path, [
+              {
+                question: `What does Ai PressKnight's ${s.title} engagement include?`,
+                answer: `${s.description} Typical deliverables: ${s.highlights.join(", ")}.`,
+              },
+              {
+                question: `How long does a ${s.title} project take?`,
+                answer:
+                  "Most engagements run between 4 and 12 weeks depending on scope. We share a detailed timeline within 24 hours of your inquiry.",
+              },
+              {
+                question: `Do you work with international clients for ${s.title}?`,
+                answer:
+                  "Yes — we partner with brands worldwide. All work is delivered remotely in English with overlapping hours across EU, UK and US time zones.",
+              },
+            ]),
+          ),
         },
         {
           type: "application/ld+json",

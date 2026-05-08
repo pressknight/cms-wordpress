@@ -127,14 +127,41 @@ export function buildMeta(p: PageMeta) {
 export type BreadcrumbItem = { name: string; path: string };
 
 export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
+  // Anchor the BreadcrumbList to the deepest path so each page emits a
+  // unique @id — prevents Google from collapsing duplicate breadcrumb nodes
+  // across the site into a single entity.
+  const last = items[items.length - 1];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${abs(last?.path ?? "/")}#breadcrumb`,
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
       item: abs(it.path),
+    })),
+  };
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/**
+ * FAQPage JSON-LD with a stable @id per page so Google can attribute the
+ * FAQ to the right URL when multiple pages emit FAQ blocks.
+ */
+export function faqJsonLd(path: string, items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${abs(path)}#faq`,
+    mainEntity: items.map((i) => ({
+      "@type": "Question",
+      name: i.question,
+      acceptedAnswer: { "@type": "Answer", text: i.answer },
     })),
   };
 }
@@ -165,20 +192,20 @@ export function articleJsonLd(p: {
   return clean({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${abs(p.path)}#article`,
+    url: abs(p.path),
     headline: p.title,
     description: p.description,
     image: [image],
-    mainEntityOfPage: { "@type": "WebPage", "@id": abs(p.path) },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${abs(p.path)}#webpage` },
     datePublished: p.publishedTime,
     dateModified: p.modifiedTime ?? p.publishedTime,
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE.origin}/#website` },
     author: p.authorName
       ? { "@type": "Person", name: p.authorName }
-      : { "@type": "Organization", name: SITE.name },
-    publisher: {
-      "@type": "Organization",
-      name: SITE.name,
-      logo: { "@type": "ImageObject", url: SITE.defaultImage },
-    },
+      : { "@id": `${SITE.origin}/#organization` },
+    publisher: { "@id": `${SITE.origin}/#organization` },
   });
 }
 
@@ -200,16 +227,57 @@ export function creativeWorkJsonLd(p: {
   return clean({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${abs(p.path)}#creativework`,
     name: p.title,
     headline: p.title,
     description: p.description,
     url: abs(p.path),
     image: [image],
-    author: { "@type": "Organization", name: SITE.name },
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE.origin}/#website` },
+    author: { "@id": `${SITE.origin}/#organization` },
     publisher: { "@id": `${SITE.origin}/#organization` },
     about: p.client ?? undefined,
     keywords: p.technologies ?? undefined,
     datePublished: p.datePublished,
     dateModified: p.dateModified ?? p.datePublished,
+  });
+}
+
+/**
+ * Schema.org Service node with a stable per-page @id, linked to the
+ * Organization graph node so search engines treat them as the same entity.
+ */
+export function serviceJsonLd(p: {
+  title: string;
+  description: string;
+  path: string;
+  highlights?: string[];
+}) {
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${abs(p.path)}#service`,
+    name: p.title,
+    serviceType: p.title,
+    description: p.description,
+    url: abs(p.path),
+    provider: { "@id": `${SITE.origin}/#organization` },
+    areaServed: { "@type": "Place", name: "Worldwide" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: abs(p.path),
+    },
+    hasOfferCatalog: p.highlights?.length
+      ? {
+          "@type": "OfferCatalog",
+          name: `${p.title} deliverables`,
+          itemListElement: p.highlights.map((h, i) => ({
+            "@type": "Offer",
+            position: i + 1,
+            itemOffered: { "@type": "Service", name: h },
+          })),
+        }
+      : undefined,
   });
 }
