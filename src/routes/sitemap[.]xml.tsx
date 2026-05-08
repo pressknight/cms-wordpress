@@ -22,18 +22,36 @@ export const Route = createFileRoute("/sitemap.xml")({
         const today = new Date().toISOString().slice(0, 10);
 
         const [postsRes, studiesRes, servicesRes, projectsRes] = await Promise.all([
-          supabase.from("posts").select("slug, updated_at").eq("published", true),
-          supabase.from("case_studies").select("slug, updated_at").eq("published", true),
+          supabase
+            .from("posts")
+            .select("slug, updated_at, cover_image_url, title")
+            .eq("published", true),
+          supabase
+            .from("case_studies")
+            .select("slug, updated_at, hero_image_url, title")
+            .eq("published", true),
           supabase.from("services").select("id, updated_at"),
-          supabase.from("projects").select("slug, updated_at"),
+          supabase.from("projects").select("slug, updated_at, image_url, title"),
         ]);
 
+        type SitemapImage = { loc: string; title?: string };
         type UrlEntry = {
           loc: string;
           lastmod: string;
           changefreq: string;
           priority: string;
+          images?: SitemapImage[];
         };
+
+        const escapeXml = (s: string) =>
+          s
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;");
+        const absUrl = (u: string) =>
+          /^https?:\/\//i.test(u) ? u : `${origin}${u.startsWith("/") ? u : `/${u}`}`;
 
         const entries: UrlEntry[] = [
           { loc: "/", lastmod: today, changefreq: "weekly", priority: "1.0" },
