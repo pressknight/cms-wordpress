@@ -227,16 +227,57 @@ export function creativeWorkJsonLd(p: {
   return clean({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${abs(p.path)}#creativework`,
     name: p.title,
     headline: p.title,
     description: p.description,
     url: abs(p.path),
     image: [image],
-    author: { "@type": "Organization", name: SITE.name },
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE.origin}/#website` },
+    author: { "@id": `${SITE.origin}/#organization` },
     publisher: { "@id": `${SITE.origin}/#organization` },
     about: p.client ?? undefined,
     keywords: p.technologies ?? undefined,
     datePublished: p.datePublished,
     dateModified: p.dateModified ?? p.datePublished,
+  });
+}
+
+/**
+ * Schema.org Service node with a stable per-page @id, linked to the
+ * Organization graph node so search engines treat them as the same entity.
+ */
+export function serviceJsonLd(p: {
+  title: string;
+  description: string;
+  path: string;
+  highlights?: string[];
+}) {
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${abs(p.path)}#service`,
+    name: p.title,
+    serviceType: p.title,
+    description: p.description,
+    url: abs(p.path),
+    provider: { "@id": `${SITE.origin}/#organization` },
+    areaServed: { "@type": "Place", name: "Worldwide" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: abs(p.path),
+    },
+    hasOfferCatalog: p.highlights?.length
+      ? {
+          "@type": "OfferCatalog",
+          name: `${p.title} deliverables`,
+          itemListElement: p.highlights.map((h, i) => ({
+            "@type": "Offer",
+            position: i + 1,
+            itemOffered: { "@type": "Service", name: h },
+          })),
+        }
+      : undefined,
   });
 }
