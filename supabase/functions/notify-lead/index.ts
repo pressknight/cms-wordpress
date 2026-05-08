@@ -178,6 +178,32 @@ Deno.serve(async (req) => {
       console.error("[notify-lead] user send failed", err);
     }
 
+    // Web3Forms relay (server-side; key kept secret).
+    const web3Key = Deno.env.get("WEB3FORMS_KEY");
+    if (web3Key) {
+      try {
+        const w3 = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `New inquiry from ${lead.name}`,
+            from_name: lead.name,
+            email: lead.email,
+            business_name: lead.business_name || "—",
+            project_type: lead.project_type || "—",
+            message: lead.message,
+          }),
+        });
+        if (!w3.ok) {
+          const t = await w3.text().catch(() => "");
+          console.warn("[notify-lead] web3forms error", w3.status, t);
+        }
+      } catch (err) {
+        console.warn("[notify-lead] web3forms failed", err);
+      }
+    }
+
     return new Response(JSON.stringify({ ok: true, sent: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
