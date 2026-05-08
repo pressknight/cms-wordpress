@@ -22,6 +22,20 @@ Disallow: /api/
 Disallow: /*?*utm_
 Disallow: /*?*fbclid=
 Disallow: /*?*gclid=
+Disallow: /*?*ref=
+Disallow: /*?*mc_cid=
+Disallow: /*?*mc_eid=
+
+# Allow image crawlers full access for image search visibility
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+Disallow: /auth/
+
+User-agent: Bingbot-Image
+Allow: /
+Disallow: /admin/
+Disallow: /auth/
 
 # Allow social/SEO previewers full access
 User-agent: Twitterbot
@@ -36,6 +50,22 @@ Allow: /
 User-agent: Slackbot
 Allow: /
 
+# Allow AI search engines so the brand surfaces in answer engines
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /auth/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /auth/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /auth/
+
 # Block known noisy / aggressive crawlers
 User-agent: AhrefsBot
 Disallow: /
@@ -44,6 +74,12 @@ User-agent: SemrushBot
 Disallow: /
 
 User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: PetalBot
 Disallow: /
 
 Sitemap: ${origin}/sitemap.xml
