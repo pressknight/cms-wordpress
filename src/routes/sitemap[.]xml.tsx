@@ -88,6 +88,9 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: (p.updated_at ?? "").slice(0, 10) || today,
             changefreq: "monthly",
             priority: "0.7",
+            images: p.cover_image_url
+              ? [{ loc: absUrl(p.cover_image_url), title: p.title ?? undefined }]
+              : undefined,
           });
         }
         for (const s of studiesRes.data ?? []) {
@@ -96,6 +99,9 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: (s.updated_at ?? "").slice(0, 10) || today,
             changefreq: "monthly",
             priority: "0.8",
+            images: s.hero_image_url
+              ? [{ loc: absUrl(s.hero_image_url), title: s.title ?? undefined }]
+              : undefined,
           });
         }
         // Services don't yet have their own routes — surface the homepage
@@ -122,6 +128,9 @@ export const Route = createFileRoute("/sitemap.xml")({
               lastmod: (p.updated_at ?? "").slice(0, 10) || today,
               changefreq: "monthly",
               priority: "0.7",
+              images: p.image_url
+                ? [{ loc: absUrl(p.image_url), title: p.title ?? undefined }]
+                : undefined,
             });
           }
         }
@@ -133,22 +142,34 @@ export const Route = createFileRoute("/sitemap.xml")({
           if (!existing) {
             byLoc.set(e.loc, e);
           } else {
+            const mergedImages = [
+              ...(existing.images ?? []),
+              ...(e.images ?? []),
+            ];
             byLoc.set(e.loc, {
               ...existing,
               lastmod: e.lastmod > existing.lastmod ? e.lastmod : existing.lastmod,
               priority:
                 Number(e.priority) > Number(existing.priority) ? e.priority : existing.priority,
+              images: mergedImages.length ? mergedImages : undefined,
             });
           }
         }
 
-        const lines = Array.from(byLoc.values()).map(
-          (u) =>
-            `  <url><loc>${origin}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
-        );
+        const lines = Array.from(byLoc.values()).map((u) => {
+          const imageXml = (u.images ?? [])
+            .map(
+              (img) =>
+                `<image:image><image:loc>${escapeXml(img.loc)}</image:loc>${
+                  img.title ? `<image:title>${escapeXml(img.title)}</image:title>` : ""
+                }</image:image>`,
+            )
+            .join("");
+          return `  <url><loc>${origin}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority>${imageXml}</url>`;
+        });
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${lines.join("\n")}
 </urlset>`;
         return new Response(xml, {
