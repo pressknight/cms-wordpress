@@ -192,20 +192,20 @@ export function articleJsonLd(p: {
   return clean({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${abs(p.path)}#article`,
+    url: abs(p.path),
     headline: p.title,
     description: p.description,
     image: [image],
-    mainEntityOfPage: { "@type": "WebPage", "@id": abs(p.path) },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${abs(p.path)}#webpage` },
     datePublished: p.publishedTime,
     dateModified: p.modifiedTime ?? p.publishedTime,
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE.origin}/#website` },
     author: p.authorName
       ? { "@type": "Person", name: p.authorName }
-      : { "@type": "Organization", name: SITE.name },
-    publisher: {
-      "@type": "Organization",
-      name: SITE.name,
-      logo: { "@type": "ImageObject", url: SITE.defaultImage },
-    },
+      : { "@id": `${SITE.origin}/#organization` },
+    publisher: { "@id": `${SITE.origin}/#organization` },
   });
 }
 
