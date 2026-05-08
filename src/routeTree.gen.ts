@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SitemapWorkDotxmlRouteImport } from './routes/sitemap-work[.]xml'
 import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -35,6 +36,11 @@ const WorkRoute = WorkRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapWorkDotxmlRoute = SitemapWorkDotxmlRouteImport.update({
+  id: '/sitemap-work.xml',
+  path: '/sitemap-work.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-work.xml': typeof SitemapWorkDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRouteWithChildren
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-work.xml': typeof SitemapWorkDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRouteWithChildren
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-work.xml': typeof SitemapWorkDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRouteWithChildren
   '/api/newsletter': typeof ApiNewsletterRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap-blog.xml'
     | '/sitemap-pages.xml'
+    | '/sitemap-work.xml'
     | '/sitemap.xml'
     | '/work'
     | '/api/newsletter'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap-blog.xml'
     | '/sitemap-pages.xml'
+    | '/sitemap-work.xml'
     | '/sitemap.xml'
     | '/work'
     | '/api/newsletter'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap-blog.xml'
     | '/sitemap-pages.xml'
+    | '/sitemap-work.xml'
     | '/sitemap.xml'
     | '/work'
     | '/api/newsletter'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
   SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
+  SitemapWorkDotxmlRoute: typeof SitemapWorkDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRouteWithChildren
   ApiNewsletterRoute: typeof ApiNewsletterRoute
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-work.xml': {
+      id: '/sitemap-work.xml'
+      path: '/sitemap-work.xml'
+      fullPath: '/sitemap-work.xml'
+      preLoaderRoute: typeof SitemapWorkDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-pages.xml': {
@@ -416,6 +436,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRouteWithChildren,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
   SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
+  SitemapWorkDotxmlRoute: SitemapWorkDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRouteWithChildren,
   ApiNewsletterRoute: ApiNewsletterRoute,
