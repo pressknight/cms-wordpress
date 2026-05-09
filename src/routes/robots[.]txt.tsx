@@ -82,7 +82,14 @@ Disallow: /
 User-agent: PetalBot
 Disallow: /
 
+# Primary entry point — sitemap index references all child feeds
 Sitemap: ${origin}/sitemap.xml
+# Direct references to each split sitemap so crawlers that don't expand the
+# index (or that prefer flat lists) still discover every feed.
+Sitemap: ${origin}/sitemap-pages.xml
+Sitemap: ${origin}/sitemap-blog.xml
+Sitemap: ${origin}/sitemap-work.xml
+Sitemap: ${origin}/sitemap-services.xml
 Host: ${url.host}
 `;
         return new Response(body, {
