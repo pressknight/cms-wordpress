@@ -82,7 +82,7 @@ export function Portfolio() {
                     {inner}
                   </Link>
                 ) : (
-                  <a href={p.project_url || "#"} className={cardCls}>
+                  <a href={safeHref(p.project_url)} className={cardCls}>
                     {inner}
                   </a>
                 )}
