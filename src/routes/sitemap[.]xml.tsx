@@ -1,25 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { SITE } from "@/lib/seo";
 
 /**
  * Sitemap INDEX — references one urlset per content type so each feed stays
  * small, cacheable, and easy for crawlers to re-fetch when its lastmod changes.
- *
- * Children:
- *  - /sitemap-pages.xml      (static marketing routes + static service slugs)
- *  - /sitemap-blog.xml       (published blog posts, with image entries)
- *  - /sitemap-work.xml       (published case studies + projects, with image entries)
- *  - /sitemap-services.xml   (CMS services — references homepage anchor)
- *
- * Each child sitemap derives its own lastmod from the most recent CMS row, so
- * Google only re-fetches the feeds whose data actually changed.
  */
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        const url = new URL(request.url);
-        const origin = `${url.protocol}//${url.host}`;
+      GET: async () => {
+        const origin = SITE.origin;
         const today = new Date().toISOString().slice(0, 10);
 
         const [postsRes, studiesRes, servicesRes, projectsRes] = await Promise.all([

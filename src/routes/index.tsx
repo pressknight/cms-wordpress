@@ -37,9 +37,9 @@ const Footer = lazy(() =>
   import("@/components/site/Footer").then((m) => ({ default: m.Footer })),
 );
 
-const TITLE = "Ai PressKnight | Premium Web Development Agency & Design Studio";
+const TITLE = "Ai PressKnight | Premium Web Development Agency";
 const DESCRIPTION =
-  "Ai PressKnight is a global web development agency building premium, high-performance websites, custom WordPress, and SEO-optimized digital experiences for ambitious brands worldwide.";
+  "Premium global web development agency building high-performance websites, custom WordPress, and SEO-ready digital experiences for ambitious brands.";
 const KEYWORDS =
   "web development agency, premium web design, custom website development, wordpress development, headless cms, seo optimization, ui ux design studio, react development, next.js agency, ecommerce website, landing page design, performance optimization, international web agency";
 

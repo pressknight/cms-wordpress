@@ -239,7 +239,7 @@ function BlogPostPage() {
                       {p.title}
                     </h3>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-primary">
-                      Read more <ArrowUpRight className="h-3 w-3" />
+                      Read the full article <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                     </span>
                   </div>
                 </Link>

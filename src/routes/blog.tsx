@@ -8,16 +8,16 @@ import { usePosts, useBlogCategories } from "@/lib/cms";
 import { useState } from "react";
 import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
-const TITLE = "Web Development Blog & Insights | Ai PressKnight Studio Journal";
+const TITLE = "Web Development Blog & Insights | Ai PressKnight";
 const DESCRIPTION =
-  "Expert articles on web development, UI/UX design, SEO, performance, and digital strategy from the Ai PressKnight studio — practical insights for agencies, founders, and product teams.";
+  "Expert articles on web development, UI/UX, SEO, performance, and digital strategy from the Ai PressKnight studio team.";
 const KEYWORDS =
   "web development blog, ui ux design articles, seo insights, web performance, react best practices, agency journal, frontend development tips, conversion optimization";
 
 export const Route = createFileRoute("/blog")({
   component: BlogIndex,
   head: () => {
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog", noCanonical: true, keywords: KEYWORDS });
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/blog", keywords: KEYWORDS });
     return {
       ...base,
       scripts: [
@@ -54,6 +54,7 @@ function BlogIndex() {
     <PageShell>
       <section className="relative pb-8 pt-4 sm:pb-12">
         <div className="container mx-auto max-w-7xl px-6">
+          <h1 className="sr-only">Ai PressKnight web development blog and studio insights</h1>
           <SectionHeading
             eyebrow="The Studio Journal"
             title="Insights from the"

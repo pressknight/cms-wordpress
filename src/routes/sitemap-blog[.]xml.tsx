@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { absUrl, renderUrlset, sitemapHeaders, today, type UrlEntry } from "@/lib/sitemap-utils";
+import { SITE } from "@/lib/seo";
 
 export const Route = createFileRoute("/sitemap-blog.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        const url = new URL(request.url);
-        const origin = `${url.protocol}//${url.host}`;
+      GET: async () => {
+        const origin = SITE.origin;
         const t = today();
         const { data } = await supabase
           .from("posts")

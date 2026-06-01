@@ -1,0 +1,30 @@
+# Ai PressKnight
+
+> Premium global web development agency building fast, custom websites, WordPress, AI features, and SEO-ready digital experiences for ambitious brands.
+
+Ai PressKnight is a boutique web studio specializing in high-performance websites, custom WordPress builds, SaaS interfaces, ecommerce, and AI-powered product experiences. The site documents services, case studies, process, and a studio journal covering web development, UI/UX, SEO, and performance.
+
+## Pages
+
+- [Home](/): Overview of services, featured work, and agency positioning.
+- [Services](/services): Full catalog of web development, design, AI, and SEO services.
+- [Work](/work): Case studies and portfolio of shipped client projects.
+- [Process](/process): How the studio scopes, designs, builds, and launches engagements.
+- [About](/about): Studio background, team, and approach.
+- [Blog](/blog): Articles on web development, UI/UX, SEO, performance, and digital strategy.
+- [Contact](/contact): Engagement enquiries and contact details.
+
+## Services
+
+- [Web Development](/services/web-development): Custom websites built on modern stacks.
+- [AI Development](/services/ai-development): AI-powered features and integrations.
+- [Mobile App Development](/services/mobile-app-development): Cross-platform mobile builds.
+- [SaaS Design](/services/saas-design): Product UI and design systems for SaaS.
+- [WordPress Development](/services/wordpress-development): Custom themes and headless WordPress.
+- [Shopify Store](/services/shopify-store): Conversion-focused Shopify builds.
+- [Graphic Design](/services/graphic-design): Brand and visual identity.
+
+## Optional
+
+- [Sitemap Index](/sitemap.xml): Machine-readable index of all public URLs.
+- [Robots Policy](/robots.txt): Crawler access rules.
