@@ -54,6 +54,7 @@ function BlogIndex() {
     <PageShell>
       <section className="relative pb-8 pt-4 sm:pb-12">
         <div className="container mx-auto max-w-7xl px-6">
+          <h1 className="sr-only">Ai PressKnight web development blog and studio insights</h1>
           <SectionHeading
             eyebrow="The Studio Journal"
             title="Insights from the"

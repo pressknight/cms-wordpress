@@ -168,13 +168,18 @@ export function Footer() {
               <div className="mt-4 flex gap-3">
                 {(socials ?? []).map((s) => {
                   const Icon = getSocialIcon(s.icon);
+                  const label = `Follow Ai PressKnight on ${s.icon ?? "social media"}`;
                   return (
                     <a
                       key={s.id}
                       href={safeHref(s.url)}
+                      aria-label={label}
+                      title={label}
+                      rel="noopener noreferrer"
+                      target="_blank"
                       className="grid h-10 w-10 place-items-center rounded-full border border-border/60 bg-white/[0.02] text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </a>
                   );
                 })}

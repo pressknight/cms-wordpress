@@ -37,6 +37,7 @@ function WorkIndex() {
     <PageShell>
       <section className="relative pt-4 pb-12 sm:pb-16">
         <div className="container mx-auto max-w-7xl px-6">
+          <h1 className="sr-only">Ai PressKnight case studies and web development portfolio</h1>
           <SectionHeading
             eyebrow="Case Studies"
             title="The work behind"
