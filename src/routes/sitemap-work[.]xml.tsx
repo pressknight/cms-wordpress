@@ -8,13 +8,13 @@ import {
   type UrlEntry,
   type SitemapImage,
 } from "@/lib/sitemap-utils";
+import { SITE } from "@/lib/seo";
 
 export const Route = createFileRoute("/sitemap-work.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        const url = new URL(request.url);
-        const origin = `${url.protocol}//${url.host}`;
+      GET: async () => {
+        const origin = SITE.origin;
         const t = today();
 
         const [studiesRes, projectsRes] = await Promise.all([
