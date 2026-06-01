@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { SectionHeading } from "./SectionHeading";
+import { safeHref } from "@/lib/utils";
 import { useCollection } from "@/lib/cms";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
