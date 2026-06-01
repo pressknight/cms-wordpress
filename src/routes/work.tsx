@@ -7,16 +7,16 @@ import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies } from "@/lib/cms";
 import { breadcrumbJsonLd, buildMeta } from "@/lib/seo";
 
-const TITLE = "Case Studies & Portfolio | Ai PressKnight Web Development Agency";
+const TITLE = "Case Studies & Portfolio | Ai PressKnight Agency";
 const DESCRIPTION =
-  "Explore Ai PressKnight's portfolio of premium web development case studies — custom websites, SaaS platforms, ecommerce builds, and brand experiences delivered for global clients.";
+  "Premium web development case studies — custom websites, SaaS, ecommerce, and brand experiences delivered for global clients.";
 const KEYWORDS =
   "web development portfolio, agency case studies, custom website examples, saas web design, ecommerce case study, premium web projects, react portfolio, wordpress case studies, ui ux portfolio";
 
 export const Route = createFileRoute("/work")({
   component: WorkIndex,
   head: () => {
-    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work", noCanonical: true, keywords: KEYWORDS });
+    const base = buildMeta({ title: TITLE, description: DESCRIPTION, path: "/work", keywords: KEYWORDS });
     return {
       ...base,
       scripts: [
