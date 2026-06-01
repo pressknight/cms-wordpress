@@ -171,7 +171,7 @@ export function Footer() {
                   return (
                     <a
                       key={s.id}
-                      href={s.url}
+                      href={safeHref(s.url)}
                       className="grid h-10 w-10 place-items-center rounded-full border border-border/60 bg-white/[0.02] text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
                     >
                       <Icon className="h-4 w-4" />
