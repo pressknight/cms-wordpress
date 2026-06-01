@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useCtaBlock } from "@/lib/cms";
+import { safeHref } from "@/lib/utils";
 
 interface Props {
   blockKey?: string;
