@@ -91,7 +91,7 @@ Sitemap: ${origin}/sitemap-pages.xml
 Sitemap: ${origin}/sitemap-blog.xml
 Sitemap: ${origin}/sitemap-work.xml
 Sitemap: ${origin}/sitemap-services.xml
-Host: ${url.host}
+Host: ${host}
 `;
         return new Response(body, {
           headers: {
