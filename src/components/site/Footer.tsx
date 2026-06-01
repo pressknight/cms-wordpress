@@ -101,7 +101,7 @@ export function Footer() {
               {services.map((s) => (
                 <li key={s.id} className="flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
                   <span className="h-1 w-1 rounded-full bg-primary" />
-                  <a href={s.url}>{s.label}</a>
+                  <a href={safeHref(s.url)}>{s.label}</a>
                 </li>
               ))}
             </ul>
