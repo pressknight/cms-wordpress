@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSetting, useCollection } from "@/lib/cms";
+import { safeHref } from "@/lib/utils";
 
 
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
