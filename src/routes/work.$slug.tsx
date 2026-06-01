@@ -7,6 +7,7 @@ import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies, useCaseStudy, type CaseStudy } from "@/lib/cms";
 import { supabase } from "@/integrations/supabase/client";
 import { breadcrumbJsonLd, buildMeta, creativeWorkJsonLd } from "@/lib/seo";
+import { safeHref } from "@/lib/utils";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: async ({ params }) => {
