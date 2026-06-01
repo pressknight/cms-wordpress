@@ -55,7 +55,7 @@ function CtaButton({
     );
   }
   return (
-    <a href={href} className={className}>
+    <a href={safeHref(href)} className={className}>
       {inner}
     </a>
   );
