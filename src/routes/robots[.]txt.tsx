@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SITE } from "@/lib/seo";
 
 /**
  * robots.txt — only public marketing routes are crawlable. Admin, auth, and
@@ -8,9 +9,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        const url = new URL(request.url);
-        const origin = `${url.protocol}//${url.host}`;
+      GET: async () => {
+        const origin = SITE.origin;
+        const host = new URL(origin).host;
         const body = `# Robots policy — Ai PressKnight
 User-agent: *
 Allow: /
