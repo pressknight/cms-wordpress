@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSetting, useCollection } from "@/lib/cms";
+import { safeHref } from "@/lib/utils";
 
 
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
@@ -100,7 +101,7 @@ export function Footer() {
               {services.map((s) => (
                 <li key={s.id} className="flex items-center gap-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
                   <span className="h-1 w-1 rounded-full bg-primary" />
-                  <a href={s.url}>{s.label}</a>
+                  <a href={safeHref(s.url)}>{s.label}</a>
                 </li>
               ))}
             </ul>
@@ -170,7 +171,7 @@ export function Footer() {
                   return (
                     <a
                       key={s.id}
-                      href={s.url}
+                      href={safeHref(s.url)}
                       className="grid h-10 w-10 place-items-center rounded-full border border-border/60 bg-white/[0.02] text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
                     >
                       <Icon className="h-4 w-4" />

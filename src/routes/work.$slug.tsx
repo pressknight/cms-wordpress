@@ -7,6 +7,7 @@ import { CtaBlockSection } from "@/components/site/CtaBlock";
 import { useCaseStudies, useCaseStudy, type CaseStudy } from "@/lib/cms";
 import { supabase } from "@/integrations/supabase/client";
 import { breadcrumbJsonLd, buildMeta, creativeWorkJsonLd } from "@/lib/seo";
+import { safeHref } from "@/lib/utils";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: async ({ params }) => {
@@ -136,7 +137,7 @@ function CaseStudyPage() {
 
             {cs.project_url && (
               <a
-                href={cs.project_url}
+                href={safeHref(cs.project_url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/[0.02] px-5 py-2.5 text-sm font-medium text-foreground backdrop-blur transition-all hover:border-primary/40 hover:bg-white/[0.05]"
