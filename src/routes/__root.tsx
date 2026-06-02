@@ -49,6 +49,14 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       // duplicate tags / overrides per-page share previews.
       { property: "og:site_name", content: "Ai PressKnight" },
       { property: "og:type", content: "website" },
+      { title: "AI PressKnight" },
+      { property: "og:title", content: "AI PressKnight" },
+      { name: "twitter:title", content: "AI PressKnight" },
+      { name: "description", content: "AI PressKnight is a premium agency website UI for web development teams, showcasing expertise and building trust." },
+      { property: "og:description", content: "AI PressKnight is a premium agency website UI for web development teams, showcasing expertise and building trust." },
+      { name: "twitter:description", content: "AI PressKnight is a premium agency website UI for web development teams, showcasing expertise and building trust." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/83vGODXsAUg94HtRzc3MpK94pvo2/social-images/social-1780376849083-screencapture-cms-wordpress-lovable-app-2026-06-02-11_06_46.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/83vGODXsAUg94HtRzc3MpK94pvo2/social-images/social-1780376849083-screencapture-cms-wordpress-lovable-app-2026-06-02-11_06_46.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
