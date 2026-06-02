@@ -42,22 +42,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#0b0b14" },
       { name: "google-site-verification", content: "ufFZmqGx8F4wW1-okvDNxJb9ztlDOPQjBqwpCN9kxqU" },
-      // Site-wide brand identity only — per-page title/description/og:image are
-      // emitted by each route's head() via buildMeta() and override these.
-      // Keeping og:title / og:image / twitter:image at the root would override
-      // any leaf-route share image because TanStack Router merges head() output
-      // and root values win for duplicate keys.
+      // Site-wide brand identity only — per-page title, description, og:* and
+      // twitter:* are emitted by each route's head() via buildMeta(). Do NOT
+      // set title/description/og:title/og:description/og:image/twitter:* here
+      // — TanStack concatenates root meta into every match and that creates
+      // duplicate tags / overrides per-page share previews.
       { property: "og:site_name", content: "Ai PressKnight" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@aipressknight" },
-      { title: "AI PressKnight" },
-      { property: "og:title", content: "AI PressKnight" },
-      { name: "twitter:title", content: "AI PressKnight" },
-      { name: "description", content: "Ai PressKnight is a premium web development agency crafting fast, custom websites and SEO-ready digital experiences for ambitious brands." },
-      { property: "og:description", content: "Ai PressKnight is a premium web development agency crafting fast, custom websites and SEO-ready digital experiences for ambitious brands." },
-      { name: "twitter:description", content: "Ai PressKnight is a premium web development agency crafting fast, custom websites and SEO-ready digital experiences for ambitious brands." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f895f2bf-8b18-4d5d-8645-70de8e9c5e1f/id-preview-c67a4e87--fe12e480-29d1-4a19-920f-767b860bb2df.lovable.app-1777870924089.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f895f2bf-8b18-4d5d-8645-70de8e9c5e1f/id-preview-c67a4e87--fe12e480-29d1-4a19-920f-767b860bb2df.lovable.app-1777870924089.png" },
       { property: "og:type", content: "website" },
     ],
     links: [
