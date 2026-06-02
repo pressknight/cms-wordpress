@@ -49,6 +49,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       // duplicate tags / overrides per-page share previews.
       { property: "og:site_name", content: "Ai PressKnight" },
       { property: "og:type", content: "website" },
+      { title: "Lovable App" },
+      { property: "og:title", content: "Lovable App" },
+      { name: "twitter:title", content: "Lovable App" },
+      { name: "description", content: "Aura Digital is a premium agency website UI for web development teams, showcasing expertise and building trust." },
+      { property: "og:description", content: "Aura Digital is a premium agency website UI for web development teams, showcasing expertise and building trust." },
+      { name: "twitter:description", content: "Aura Digital is a premium agency website UI for web development teams, showcasing expertise and building trust." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2b0a6927-3d32-4706-9aed-c17dae21b697/id-preview-f6874437--fe12e480-29d1-4a19-920f-767b860bb2df.lovable.app-1780376192590.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2b0a6927-3d32-4706-9aed-c17dae21b697/id-preview-f6874437--fe12e480-29d1-4a19-920f-767b860bb2df.lovable.app-1780376192590.png" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
