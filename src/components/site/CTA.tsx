@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useSetting } from "@/lib/cms";
+import { safeHref } from "@/lib/utils";
 
 interface CtaData {
   eyebrow?: string;
@@ -56,14 +57,14 @@ export function CTA() {
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={c.primary_cta_href}
+                href={safeHref(c.primary_cta_href)}
                 className="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:shadow-[0_0_60px_oklch(0.62_0.24_258/0.6)]"
               >
                 {c.primary_cta_label}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href={c.secondary_cta_href}
+                href={safeHref(c.secondary_cta_href)}
                 className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/[0.02] px-7 py-3.5 text-sm font-medium text-foreground backdrop-blur transition-all hover:border-primary/40 hover:bg-white/[0.05]"
               >
                 {c.secondary_cta_label}

@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Contact } from "@/components/site/Contact";
 import { useSetting, useCollection } from "@/lib/cms";
 import { breadcrumbJsonLd, buildMeta, SITE } from "@/lib/seo";
+import { safeHref } from "@/lib/utils";
 
 const TITLE = "Contact Ai PressKnight | Start a Web Project";
 const DESCRIPTION =
@@ -70,7 +71,7 @@ function ContactInfoStrip() {
     },
   ];
   if (linkedin) {
-    cards.push({ icon: Linkedin, label: "LinkedIn", value: "Connect with us", href: linkedin, external: true });
+    cards.push({ icon: Linkedin, label: "LinkedIn", value: "Connect with us", href: safeHref(linkedin), external: true });
   }
 
   return (
