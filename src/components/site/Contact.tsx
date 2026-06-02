@@ -312,16 +312,21 @@ const inputCls =
   "mt-2 w-full rounded-xl border border-border bg-background/80 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 backdrop-blur transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 hover:border-border/80";
 
 function Field({
+  id,
   label,
   error,
   children,
 }: {
+  id?: string;
   label: string;
   error?: string;
   children: React.ReactNode;
 }) {
   return (
-    <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/80">
+    <label
+      htmlFor={id}
+      className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/80"
+    >
       {label}
       {children}
       {error && (
