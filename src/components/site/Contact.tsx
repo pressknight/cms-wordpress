@@ -199,8 +199,9 @@ export function Contact() {
                 className="rounded-2xl border-2 border-primary/30 bg-surface-elevated/80 p-6 shadow-glow-sm backdrop-blur-xl sm:p-8"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Your name" error={errors.name}>
+                  <Field id="contact-name" label="Your name" error={errors.name}>
                     <input
+                      id="contact-name"
                       type="text"
                       autoComplete="name"
                       required
@@ -210,8 +211,9 @@ export function Contact() {
                       placeholder="Jane Doe"
                     />
                   </Field>
-                  <Field label="Email" error={errors.email}>
+                  <Field id="contact-email" label="Email" error={errors.email}>
                     <input
+                      id="contact-email"
                       type="email"
                       autoComplete="email"
                       required
@@ -221,8 +223,9 @@ export function Contact() {
                       placeholder="you@company.com"
                     />
                   </Field>
-                  <Field label="Business / brand" error={errors.business_name}>
+                  <Field id="contact-business" label="Business / brand" error={errors.business_name}>
                     <input
+                      id="contact-business"
                       type="text"
                       autoComplete="organization"
                       value={form.business_name}
@@ -231,8 +234,9 @@ export function Contact() {
                       placeholder="Acme Inc."
                     />
                   </Field>
-                  <Field label="Project type" error={errors.project_type}>
+                  <Field id="contact-project-type" label="Project type" error={errors.project_type}>
                     <select
+                      id="contact-project-type"
                       value={form.project_type}
                       onChange={(e) => update("project_type", e.target.value)}
                       className={inputCls}
@@ -246,8 +250,9 @@ export function Contact() {
                     </select>
                   </Field>
                   <div className="sm:col-span-2">
-                    <Field label="Tell us about your project" error={errors.message}>
+                    <Field id="contact-message" label="Tell us about your project" error={errors.message}>
                       <textarea
+                        id="contact-message"
                         required
                         rows={5}
                         value={form.message}
@@ -258,6 +263,7 @@ export function Contact() {
                     </Field>
                   </div>
                 </div>
+
 
                 {/* Honeypot — hidden from real users */}
                 <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -306,16 +312,21 @@ const inputCls =
   "mt-2 w-full rounded-xl border border-border bg-background/80 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 backdrop-blur transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 hover:border-border/80";
 
 function Field({
+  id,
   label,
   error,
   children,
 }: {
+  id?: string;
   label: string;
   error?: string;
   children: React.ReactNode;
 }) {
   return (
-    <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/80">
+    <label
+      htmlFor={id}
+      className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground/80"
+    >
       {label}
       {children}
       {error && (
