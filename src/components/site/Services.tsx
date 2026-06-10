@@ -45,7 +45,7 @@ export function Services() {
                 <h3 className="font-display text-xl font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
                 <div className="mt-6 flex items-center gap-1.5 text-xs font-medium text-primary opacity-0 transition-all group-hover:opacity-100">
-                  Learn more <span className="transition-transform group-hover:translate-x-1">→</span>
+                  Explore {s.title} <span className="transition-transform group-hover:translate-x-1">→</span>
                 </div>
               </motion.div>
             );
