@@ -193,7 +193,9 @@ export const Route = createFileRoute("/services/$slug")({
     <PageShell>
       <section className="container mx-auto max-w-3xl px-6 py-32 text-center">
         <h1 className="font-display text-3xl font-bold">Something went wrong</h1>
-        <p className="mt-4 text-muted-foreground">{error.message}</p>
+        <p className="mt-4 text-muted-foreground">
+          {error instanceof Error ? error.message : "Please try again."}
+        </p>
         <button onClick={reset} className="mt-6 text-primary underline">
           Try again
         </button>
