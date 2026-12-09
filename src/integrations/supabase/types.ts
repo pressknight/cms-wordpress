@@ -14,6 +14,219 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_activity_logs: {
+        Row: {
+          ai_model: string | null
+          ai_provider: string | null
+          api_status: number | null
+          article_id: string | null
+          created_at: string
+          duration_ms: number | null
+          error_message: string | null
+          event_type: string
+          id: string
+          input_tokens: number | null
+          job_id: string | null
+          metadata: NonNullable<Json>
+          occurred_at: string
+          output_tokens: number | null
+          retry_number: number
+          stage: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_model?: string | null
+          ai_provider?: string | null
+          api_status?: number | null
+          article_id?: string | null
+          created_at?: string
+          duration_ms?: number | null
+          error_message?: string | null
+          event_type: string
+          id?: string
+          input_tokens?: number | null
+          job_id?: string | null
+          metadata?: NonNullable<Json>
+          occurred_at?: string
+          output_tokens?: number | null
+          retry_number?: number
+          stage?: string | null
+          status?: string
+        }
+        Update: {
+          ai_model?: string | null
+          ai_provider?: string | null
+          api_status?: number | null
+          article_id?: string | null
+          created_at?: string
+          duration_ms?: number | null
+          error_message?: string | null
+          event_type?: string
+          id?: string
+          input_tokens?: number | null
+          job_id?: string | null
+          metadata?: NonNullable<Json>
+          occurred_at?: string
+          output_tokens?: number | null
+          retry_number?: number
+          stage?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_activity_logs_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blog_activity_logs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "blog_automation_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      blog_automation_jobs: {
+        Row: {
+          article_id: string | null
+          attempt_number: number
+          created_at: string
+          current_stage: string
+          failure_history: NonNullable<Json>
+          finished_at: string | null
+          id: string
+          idempotency_key: string
+          job_type: string
+          last_error: string | null
+          lock_expires_at: string | null
+          next_retry_at: string | null
+          payload: NonNullable<Json>
+          retry_count: number
+          scheduled_for: string
+          scheduled_slot: string
+          started_at: string | null
+          status: string
+          topic_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id?: string | null
+          attempt_number?: number
+          created_at?: string
+          current_stage?: string
+          failure_history?: NonNullable<Json>
+          finished_at?: string | null
+          id?: string
+          idempotency_key: string
+          job_type: string
+          last_error?: string | null
+          lock_expires_at?: string | null
+          next_retry_at?: string | null
+          payload?: NonNullable<Json>
+          retry_count?: number
+          scheduled_for: string
+          scheduled_slot: string
+          started_at?: string | null
+          status?: string
+          topic_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          article_id?: string | null
+          attempt_number?: number
+          created_at?: string
+          current_stage?: string
+          failure_history?: NonNullable<Json>
+          finished_at?: string | null
+          id?: string
+          idempotency_key?: string
+          job_type?: string
+          last_error?: string | null
+          lock_expires_at?: string | null
+          next_retry_at?: string | null
+          payload?: NonNullable<Json>
+          retry_count?: number
+          scheduled_for?: string
+          scheduled_slot?: string
+          started_at?: string | null
+          status?: string
+          topic_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_automation_jobs_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blog_automation_jobs_topic_id_fkey"
+            columns: ["topic_id"]
+            isOneToOne: false
+            referencedRelation: "blog_topics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      blog_automation_settings: {
+        Row: {
+          automation_enabled: boolean
+          created_at: string
+          first_publish_time: string
+          gemini_model: string
+          id: number
+          last_failure_at: string | null
+          last_success_at: string | null
+          max_retries: number
+          pause_reason: string | null
+          paused: boolean
+          retry_interval_minutes: number
+          second_publish_time: string
+          timezone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          automation_enabled?: boolean
+          created_at?: string
+          first_publish_time?: string
+          gemini_model?: string
+          id?: number
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          max_retries?: number
+          pause_reason?: string | null
+          paused?: boolean
+          retry_interval_minutes?: number
+          second_publish_time?: string
+          timezone?: string
+          updated_at?: string
+        }
+        Update: {
+          automation_enabled?: boolean
+          created_at?: string
+          first_publish_time?: string
+          gemini_model?: string
+          id?: number
+          last_failure_at?: string | null
+          last_success_at?: string | null
+          max_retries?: number
+          pause_reason?: string | null
+          paused?: boolean
+          retry_interval_minutes?: number
+          second_publish_time?: string
+          timezone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       blog_categories: {
         Row: {
           created_at: string
@@ -44,6 +257,64 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      blog_topics: {
+        Row: {
+          article_id: string | null
+          category_slug: string
+          created_at: string
+          id: string
+          research_notes: string | null
+          research_status: string
+          search_intent: string
+          source_references: NonNullable<Json>
+          topic: string
+          topic_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id?: string | null
+          category_slug: string
+          created_at?: string
+          id?: string
+          research_notes?: string | null
+          research_status?: string
+          search_intent: string
+          source_references?: NonNullable<Json>
+          topic: string
+          topic_key: string
+          updated_at?: string
+        }
+        Update: {
+          article_id?: string | null
+          category_slug?: string
+          created_at?: string
+          id?: string
+          research_notes?: string | null
+          research_status?: string
+          search_intent?: string
+          source_references?: NonNullable<Json>
+          topic?: string
+          topic_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_topics_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blog_topics_category_slug_fkey"
+            columns: ["category_slug"]
+            isOneToOne: false
+            referencedRelation: "blog_categories"
+            referencedColumns: ["slug"]
+          },
+        ]
       }
       case_studies: {
         Row: {
@@ -257,9 +528,11 @@ export type Database = {
       }
       posts: {
         Row: {
+          ai_generated: boolean
           author_image_url: string | null
           author_name: string | null
           author_role: string | null
+          canonical_url: string | null
           category_slug: string | null
           content: string
           cover_image_url: string | null
@@ -268,20 +541,26 @@ export type Database = {
           excerpt: string | null
           id: string
           og_image_url: string | null
+          primary_keyword: string | null
           published: boolean
           published_at: string | null
           reading_minutes: number
+          search_intent: string | null
+          secondary_keywords: string[]
           seo_description: string | null
           seo_title: string | null
           slug: string
+          source_references: NonNullable<Json>
           title: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          ai_generated?: boolean
           author_image_url?: string | null
           author_name?: string | null
           author_role?: string | null
+          canonical_url?: string | null
           category_slug?: string | null
           content?: string
           cover_image_url?: string | null
@@ -290,19 +569,25 @@ export type Database = {
           excerpt?: string | null
           id?: string
           og_image_url?: string | null
+          primary_keyword?: string | null
           published?: boolean
           published_at?: string | null
           reading_minutes?: number
+          search_intent?: string | null
+          secondary_keywords?: string[]
           seo_description?: string | null
           seo_title?: string | null
           slug: string
+          source_references?: NonNullable<Json>
           title: string
           updated_at?: string
         }
         Update: {
+          ai_generated?: boolean
           author_image_url?: string | null
           author_name?: string | null
           author_role?: string | null
+          canonical_url?: string | null
           category_slug?: string | null
           content?: string
           cover_image_url?: string | null
@@ -311,12 +596,16 @@ export type Database = {
           excerpt?: string | null
           id?: string
           og_image_url?: string | null
+          primary_keyword?: string | null
           published?: boolean
           published_at?: string | null
           reading_minutes?: number
+          search_intent?: string | null
+          secondary_keywords?: string[]
           seo_description?: string | null
           seo_title?: string | null
           slug?: string
+          source_references?: NonNullable<Json>
           title?: string
           updated_at?: string
         }
