@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS blog_jobs_topic_idx ON public.blog_automation_jobs(topic_id);
